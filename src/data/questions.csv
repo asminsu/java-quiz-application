@@ -1,0 +1,81 @@
+id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
+1;🔬 Naturwissenschaften;Was ist die chemische Formel von Wasser?;CO2;H2O;O2;NaCl;2
+2;🔬 Naturwissenschaften;Welcher Planet ist der Sonne am nächsten?;Venus;Mars;Merkur;Erde;3
+3;🔬 Naturwissenschaften;Welche Einheit misst elektrische Stromstärke?;Volt;Ohm;Ampere;Watt;3
+4;🔬 Naturwissenschaften;Was ist die kleinste Einheit eines chemischen Elements?;Molekül;Atom;Zelle;Ion;2
+5;🔬 Naturwissenschaften;Welches Gas brauchen Menschen zum Atmen?;Stickstoff;Sauerstoff;Kohlenstoffdioxid;Helium;2
+6;🔬 Naturwissenschaften;Wie viele Planeten hat unser Sonnensystem?;7;8;9;10;2
+7;🔬 Naturwissenschaften;Welche Kraft hält uns auf der Erde?;Magnetkraft;Reibung;Gravitation;Elektrizität;3
+8;🔬 Naturwissenschaften;Was misst ein Thermometer?;Druck;Temperatur;Masse;Energie;2
+9;🔬 Naturwissenschaften;Welches Organ pumpt Blut durch den Körper?;Lunge;Gehirn;Herz;Leber;3
+10;🔬 Naturwissenschaften;Was ist Photosynthese?;Zellteilung;Atmung von Tieren;Energiegewinnung von Pflanzen durch Licht;Verdauung;3
+11;🔬 Naturwissenschaften;Welche Farbe hat Chlorophyll?;Rot;Blau;Grün;Gelb;3
+12;🔬 Naturwissenschaften;Welche Einheit misst Energie?;Newton;Joule;Ampere;Kelvin;2
+13;🔬 Naturwissenschaften;Was ist ein Magnet?;Ein elektrisches Bauteil;Ein Körper mit Anziehungskraft auf Metalle;Ein Gas;Eine chemische Reaktion;2
+14;🔬 Naturwissenschaften;Welches Teilchen ist negativ geladen?;Proton;Neutron;Elektron;Atom;3
+15;🔬 Naturwissenschaften;Was passiert beim Gefrieren von Wasser?;Es wird gasförmig;Es bleibt flüssig;Es wird fest;Es verdampft;3
+16;🔬 Naturwissenschaften;Welche Wissenschaft beschäftigt sich mit Lebewesen?;Physik;Chemie;Biologie;Astronomie;3
+17;🔬 Naturwissenschaften;Wie nennt man den Mittelpunkt eines Atoms?;Elektron;Ion;Atomkern;Molekül;3
+18;🔬 Naturwissenschaften;Welche Energiequelle ist erneuerbar?;Kohle;Erdöl;Wind;Gas;3
+19;🔬 Naturwissenschaften;Was misst ein Barometer?;Temperatur;Luftdruck;Feuchtigkeit;Windstärke;2
+20;🔬 Naturwissenschaften;Welches Organ ist für das Denken zuständig?;Herz;Lunge;Gehirn;Magen;3
+21;📖 Geschichte;In welchem Jahr begann der Zweite Weltkrieg?;1914;1939;1945;1929;2
+22;📖 Geschichte;Wer war der erste Bundeskanzler Deutschlands?;Brandt;Adenauer;Schmidt;Kohl;2
+23;📖 Geschichte;Welches Ereignis gilt als Auslöser des Ersten Weltkriegs?;Der Angriff auf Pearl Harbor;Die Russische Revolution;Das Attentat von Sarajevo;Der Versailler Vertrag;3
+24;📖 Geschichte;In welchem Jahr fiel die Berliner Mauer?;1987;1989;1990;1991;2
+25;📖 Geschichte;Welche Revolution begann 1789?;Russische Revolution;Industrielle Revolution;Französische Revolution;Amerikanische Revolution;3
+26;📖 Geschichte;Wer war der erste Präsident der Vereinigten Staaten?;Abraham Lincoln;Thomas Jefferson;George Washington;John Adams;3
+27;📖 Geschichte;Was war der Versailler Vertrag?;Ein Bündnisvertrag;Ein Friedensvertrag nach dem Ersten Weltkrieg;Ein Handelsabkommen;Eine Militärallianz;2
+28;📖 Geschichte;Welche Epoche folgte auf das Mittelalter?;Antike;Renaissance;Barock;Aufklärung;2
+29;📖 Geschichte;Wer führte Deutschland während des Zweiten Weltkriegs?;Wilhelm II.;Paul von Hindenburg;Adolf Hitler;Erich Honecker;3
+30;📖 Geschichte;Was war die Weimarer Republik?;Ein Königreich;Eine Diktatur;Eine Demokratie in Deutschland;Ein Militärbündnis;3
+31;📖 Geschichte;In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?;1945;1947;1949;1951;3
+32;📖 Geschichte;Welche Mauer trennte Berlin von 1961 bis 1989?;Die Westmauer;Die Berliner Mauer;Die Eiserne Mauer;Die Ostgrenze;2
+33;📖 Geschichte;Wer war Karl Marx?;Ein deutscher Kaiser;Ein Philosoph und Gesellschaftstheoretiker;Ein Industrieller;Ein General;2
+34;📖 Geschichte;Welche Revolution führte zur Abschaffung der Monarchie in Frankreich?;Industrielle Revolution;Russische Revolution;Französische Revolution;Novemberrevolution;3
+35;📖 Geschichte;Was bezeichnet der Begriff 'Kalter Krieg'?;Einen direkten Krieg zwischen USA und UdSSR;Einen ideologischen Konflikt ohne direkten Krieg;Einen Wirtschaftskrieg in Europa;Einen Bürgerkrieg in Russland;2
+36;📖 Geschichte;Welche Staatsform hatte die DDR?;Demokratie;Monarchie;Sozialistischer Staat;Föderale Republik;3
+37;📖 Geschichte;Welche Stadt war Hauptstadt der DDR?;Bonn;Berlin (Ost);Leipzig;Dresden;2
+38;📖 Geschichte;Was war die Oktoberrevolution?;Eine Revolution in Frankreich;Ein Aufstand in Deutschland;Die kommunistische Revolution in Russland;Eine Reformbewegung in China;3
+39;📖 Geschichte;Wer war Otto von Bismarck?;Ein deutscher General;Ein Reichskanzler des Deutschen Kaiserreichs;Ein Philosoph;Ein Widerstandskämpfer;2
+40;📖 Geschichte;Was markierte das Ende des Zweiten Weltkriegs in Europa?;Der Angriff auf Pearl Harbor;Die Kapitulation Deutschlands;Der Fall der Berliner Mauer;Der Versailler Vertrag;2
+41;⚽ Sport;Wie viele Spieler stehen bei einer Fußballmannschaft gleichzeitig auf dem Feld?;9;10;11;12;3
+42;⚽ Sport;Wie lange dauert ein Fußballspiel regulär?;60 Minuten;80 Minuten;90 Minuten;100 Minuten;3
+43;⚽ Sport;Welche Sportart wird bei den Olympischen Spielen nicht gespielt?;Leichtathletik;Schwimmen;Formel 1;Turnen;3
+44;⚽ Sport;Wie nennt man im Tennis einen Spielstand von 40:40?;Break;Einstand;Matchball;Satzball;2
+45;⚽ Sport;Wie viele Ringe hat das olympische Symbol?;4;5;6;7;3
+46;⚽ Sport;Welche Farbe hat die Karte bei einem Platzverweis im Fußball?;Gelb;Blau;Grün;Rot;4
+47;⚽ Sport;In welcher Sportart gibt es einen Slam Dunk?;Handball;Basketball;Volleyball;Rugby;2
+48;⚽ Sport;Wie viele Spieler hat ein Basketballteam auf dem Feld?;4;5;6;7;3
+49;⚽ Sport;Wie heißt die höchste deutsche Fußballliga?;Regionalliga;2. Bundesliga;Bundesliga;DFB-Pokal;3
+50;⚽ Sport;Welche Sportart wird auf Eis gespielt?;Handball;Eishockey;Hockey;Rugby;2
+51;⚽ Sport;Wie viele Sekunden dauert ein Boxkampf pro Runde?;120;150;180;300;3
+52;⚽ Sport;Was bedeutet 'Marathon'?;Ein 10-km-Lauf;Ein Hindernislauf;Ein Langstreckenlauf über 42,195 km;Ein Staffellauf;3
+53;⚽ Sport;Welche Sportart nutzt einen Schläger und einen Federball?;Tennis;Badminton;Squash;Tischtennis;2
+54;⚽ Sport;Wie viele Punkte zählt ein Touchdown im American Football?;3;6;7;10;3
+55;⚽ Sport;Welche Sportart ist Michael Jordan berühmt?;Baseball;Basketball;Boxen;Football;2
+56;⚽ Sport;Was misst man beim Weitsprung?;Zeit;Höhe;Distanz;Geschwindigkeit;3
+57;⚽ Sport;Welche Sportart wird bei der Tour de France ausgeübt?;Laufen;Motorradrennen;Radfahren;Skifahren;3
+58;⚽ Sport;Wie viele Sätze muss man im Tennis gewinnen, um ein Match zu gewinnen (Best of 3)?;1;2;3;4;3
+59;⚽ Sport;Welche Sportart kombiniert Laufen, Schwimmen und Radfahren?;Biathlon;Triathlon;Duathlon;Pentathlon;2
+60;⚽ Sport;Was ist ein Elfmeter?;Ein Freistoß von der Mittellinie;Ein Strafstoß aus 11 Metern;Ein Eckball;Ein Einwurf;2
+61;🎬 Film & TV;Wer spielte die Hauptrolle im Film „Titanic“?;Brad Pitt;Leonardo DiCaprio;Johnny Depp;Tom Cruise;2
+62;🎬 Film & TV;Welche Serie spielt in der fiktiven Welt von Westeros?;Vikings;Game of Thrones;The Witcher;Breaking Bad;2
+63;🎬 Film & TV;Wie heißt der Zauberschüler aus der gleichnamigen Filmreihe?;Ron Weasley;Harry Potter;Draco Malfoy;Neville Longbottom;2
+64;🎬 Film & TV;Welche Farbe hat die Pille, die Neo in Matrix nimmt?;Blau;Grün;Rot;Gelb;2
+65;🎬 Film & TV;Welche Serie handelt von einem Chemielehrer, der Drogen kocht?;Narcos;Breaking Bad;Better Call Saul;Ozark;2
+66;🎬 Film & TV;In welchem Film gibt es den Charakter Darth Vader?;Star Trek;Star Wars;Avatar;Dune;2
+67;🎬 Film & TV;Wie heißt das Königreich in „Der König der Löwen“?;Narnia;Wakanda;Pride Lands;Atlantis;3
+68;🎬 Film & TV;Welche Serie spielt hauptsächlich in einem Gefängnis?;Lost;Prison Break;The Walking Dead;Dexter;2
+69;🎬 Film & TV;Wer ist der Regisseur von „Avatar“?;Steven Spielberg;Christopher Nolan;James Cameron;Ridley Scott;3
+70;🎬 Film & TV;Welche Filmreihe handelt von einem Ring?;Harry Potter;Der Hobbit;Der Herr der Ringe;Narnia;3
+71;🎬 Film & TV;Wie heißt der Schneemann in „Die Eiskönigin“?;Sven;Olaf;Kristoff;Hans;2
+72;🎬 Film & TV;Welche Serie folgt dem Leben der Familie Simpson?;Family Guy;South Park;The Simpsons;Futurama;3
+73;🎬 Film & TV;In welchem Film geht es um Träume innerhalb von Träumen?;Interstellar;Tenet;Inception;Shutter Island;3
+74;🎬 Film & TV;Welche Serie handelt von Zombies?;The Walking Dead;Dark;Stranger Things;The Boys;3
+75;🎬 Film & TV;Wie heißt der berühmte Detektiv mit der Pfeife?;Hercule Poirot;Sherlock Holmes;Columbo;Miss Marple;2
+76;🎬 Film & TV;Welche Serie spielt in der deutschen Kleinstadt Winden?;How to Sell Drugs Online;Dark;1899;Babylon Berlin;2
+77;🎬 Film & TV;Welche Filmfigur sagt: „Ich bin dein Vater“?;Yoda;Darth Vader;Luke Skywalker;Obi-Wan Kenobi;2
+78;🎬 Film & TV;Welche Serie handelt von Jugendlichen mit übernatürlichen Kräften?;Euphoria;Stranger Things;Riverdale;Wednesday;2
+79;🎬 Film & TV;Wie heißt das Animationsfilm mit sprechenden Spielzeugen?;Cars;Shrek;Toy Story;Madagascar;3
+80;🎬 Film & TV;Welche Serie basiert auf den Büchern von Andrzej Sapkowskii?;Vikings;The Witcher;The Wheel of Time;Game of Thrones;2
