@@ -1,93 +1,95 @@
 package view;
 
-
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.function.IntConsumer;
 
-
 public class GameView {
-    protected JFrame frame;
-    protected JPanel panel;
-    protected JLabel questionLabel;
-    protected JButton[] answerButtons;
-    protected IntConsumer answerHandler;
 
-    private final Color BUTTON_COLOR = new  Color(220, 240, 255);
-
-
+    private final JPanel mainPanel;
+    private final List<JButton> answerButtons = new ArrayList<>();
+    private IntConsumer answerHandler;
 
     public GameView() {
-        frame = new JFrame("Quiz");
-        frame.setSize(400, 600);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
-
-
-        panel = new JPanel();
-        panel.setBackground(Color.WHITE);
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.add(Box.createVerticalStrut(50));
-
-        questionLabel = new JLabel("", SwingConstants.CENTER);
-        questionLabel.setFont(new Font("SansSerif", Font.BOLD, 20));
-        questionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        panel.add(questionLabel);
-        panel.add(Box.createVerticalStrut(30));
-
-        answerButtons = new JButton[4];
-
-        for (int i = 0; i < 4; i++) {
-            answerButtons[i] = new JButton();
-            answerButtons[i].setBackground(BUTTON_COLOR);
-            answerButtons[i].setForeground(Color.BLACK);
-            answerButtons[i].setFont(new Font("SansSerif", Font.BOLD, 18));
-            answerButtons[i].setFocusPainted(false);
-            answerButtons[i].setMaximumSize(new Dimension(300, 50));
-            answerButtons[i].setAlignmentX(Component.CENTER_ALIGNMENT);
-            panel.add(answerButtons[i]);
-            panel.add(Box.createVerticalStrut(15));
-        }
-        frame.add(panel);
-        frame.setVisible(true);
+        mainPanel = new JPanel();
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+        mainPanel.setBackground(Color.WHITE);
+    }
+    private Runnable onBackToThemes;
+    public void setOnBackToThemes(Runnable onBackToThemes) {
+        this.onBackToThemes = onBackToThemes;
     }
 
-    public void showQuestion(String question, String[] answers, IntConsumer answerHandler) {
-        questionLabel.setText("<html><center>" + question + "</center></html>");
 
-        for (int i = 0; i < answers.length; i++) {
-            int idx = i;
-            answerButtons[i].setText(answers[i]);
 
-            for (ActionListener listener : answerButtons[i].getActionListeners()) {
-                answerButtons[i].removeActionListener(listener);
-            }
-            answerButtons[i].addActionListener(_ -> answerHandler.accept(idx));
-        }
-        resetButtonColors();
-    }
-    public void resetButtonColors() {
-        for (JButton b : answerButtons) b.setBackground(BUTTON_COLOR);
-    }
-
-    public void setanswerHandler(IntConsumer handler) {
+    // Callback setzen
+    public void setAnswerHandler(IntConsumer handler) {
         this.answerHandler = handler;
     }
 
-    public void showEndMessage(String text) {
-        JOptionPane.showMessageDialog(frame, text);
-        frame.dispose();
+    // Frage anzeigen
+    public void showQuestion(String questionText, List<String> answers, IntConsumer handler) {
+        mainPanel.removeAll();
+        answerButtons.clear();
+
+        // Frage
+        JLabel questionLabel = new JLabel("<html><center>" + questionText + "</center></html>");
+        questionLabel.setFont(new Font("SansSerif", Font.BOLD, 20));
+        questionLabel.setForeground(Color.BLACK);
+        questionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        mainPanel.add(Box.createVerticalStrut(20));
+        mainPanel.add(questionLabel);
+        mainPanel.add(Box.createVerticalStrut(30));
+
+        // Antworten
+        Color BUTTON_COLOR = new Color(240, 240, 240);
+        for (int i = 0; i < answers.size(); i++) {
+            String answer = answers.get(i);
+            JButton btn = new JButton(answer);
+            btn.setBackground(BUTTON_COLOR);
+            btn.setForeground(Color.BLACK);
+            btn.setFont(new Font("SansSerif", Font.BOLD, 16));
+            btn.setFocusPainted(false);
+            btn.setMaximumSize(new Dimension(300, 50));
+            btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+            btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+            final int index = i;
+            btn.addActionListener(e -> {
+                if (answerHandler != null) {
+                    answerHandler.accept(index);
+                }
+            });
+            mainPanel.add(btn);
+            mainPanel.add(Box.createVerticalStrut(15));
+            answerButtons.add(btn);
+        }
+
+        mainPanel.revalidate();
+        mainPanel.repaint();
     }
 
+    // Richtige Antwort markieren
     public void markCorrect(int index) {
-        answerButtons[index].setBackground(Color.GREEN);
+        if (index >= 0 && index < answerButtons.size()) {
+            JButton btn = answerButtons.get(index);
+            btn.setBackground(Color.GREEN);
+        }
     }
 
+    // Falsche Antwort markieren
     public void markWrong(int index) {
-        answerButtons[index].setBackground(Color.RED);
+        if (index >= 0 && index < answerButtons.size()) {
+            JButton btn = answerButtons.get(index);
+            btn.setBackground(Color.RED); // rot
+        }
+    }
+
+    public JPanel getMainPanel() {
+        return mainPanel;
     }
 }
+
+
 

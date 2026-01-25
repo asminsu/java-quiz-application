@@ -7,13 +7,34 @@ import java.util.List;
 public class ThemeView {
 
     private final JPanel mainPanel;
+    private final JButton backButton;
 
     public ThemeView(String title, List<String> themen) {
-        mainPanel = new JPanel();
-        mainPanel.setBackground(Color.WHITE);
-        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-        mainPanel.add(Box.createVerticalStrut(50));
 
+        // 🔹 WICHTIG: BoxLayout setzen
+        mainPanel = new JPanel();
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+        mainPanel.setBackground(Color.WHITE);
+
+        // --- Header mit Zurück-Button ---
+        backButton = new JButton("← Menü");
+        backButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        backButton.setFocusPainted(false);
+        backButton.setBackground(Color.WHITE);
+        backButton.setForeground(new Color(70, 120, 200));
+        backButton.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(Color.WHITE);
+        headerPanel.add(backButton, BorderLayout.EAST);
+
+        // 🔹 Header volle Breite geben
+        headerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+
+        mainPanel.add(headerPanel);
+        mainPanel.add(Box.createVerticalStrut(30));
+
+        // --- Titel ---
         JLabel titleLabel = new JLabel(title, SwingConstants.CENTER);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 28));
         titleLabel.setForeground(new Color(70, 120, 200));
@@ -32,16 +53,19 @@ public class ThemeView {
 
         mainPanel.add(Box.createVerticalStrut(40));
 
+        // --- Themen-Buttons ---
         Color BUTTON_COLOR = new Color(240, 240, 240);
+
         for (String thema : themen) {
             JButton button = new JButton(thema);
             button.setBackground(BUTTON_COLOR);
             button.setForeground(new Color(70, 120, 200));
             button.setFont(new Font("SansSerif", Font.BOLD, 18));
             button.setFocusPainted(false);
-            button.setMaximumSize(new Dimension(300, 50));
             button.setAlignmentX(Component.CENTER_ALIGNMENT);
+            button.setMaximumSize(new Dimension(300, 50));
             button.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+
             mainPanel.add(button);
             mainPanel.add(Box.createVerticalStrut(25));
         }
@@ -49,6 +73,10 @@ public class ThemeView {
 
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+
+    public JButton getBackButton() {
+        return backButton;
     }
 }
 
