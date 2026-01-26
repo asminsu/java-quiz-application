@@ -1,95 +1,133 @@
 package view;
 
 import javax.swing.*;
+
+import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.function.IntConsumer;
 
 public class GameView {
 
     private final JPanel mainPanel;
-    private final List<JButton> answerButtons = new ArrayList<>();
-    private IntConsumer answerHandler;
+    private final JButton backButton;
+    private JLabel questionLabel;
+    private JButton[] answerButtons;
+    private Runnable onBackToThemes;
 
     public GameView() {
+
+        // 🔹 Grundlayout wie ThemeView
         mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.setBackground(Color.WHITE);
-    }
-    private Runnable onBackToThemes;
-    public void setOnBackToThemes(Runnable onBackToThemes) {
-        this.onBackToThemes = onBackToThemes;
-    }
 
+        // --- Header mit Zurück-Button ---
+        backButton = new JButton("← Themen");
+        backButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        backButton.setFocusPainted(false);
+        backButton.setBackground(Color.WHITE);
+        backButton.setForeground(new Color(70, 120, 200));
+        backButton.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(Color.WHITE);
+        headerPanel.add(backButton, BorderLayout.EAST);
+        headerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
-    // Callback setzen
-    public void setAnswerHandler(IntConsumer handler) {
-        this.answerHandler = handler;
-    }
+        backButton.addActionListener(e -> {
+            if (onBackToThemes != null) {
+                onBackToThemes.run();
+            }
+        });
 
-    // Frage anzeigen
-    public void showQuestion(String questionText, List<String> answers, IntConsumer handler) {
-        mainPanel.removeAll();
-        answerButtons.clear();
-
-        // Frage
-        JLabel questionLabel = new JLabel("<html><center>" + questionText + "</center></html>");
-        questionLabel.setFont(new Font("SansSerif", Font.BOLD, 20));
-        questionLabel.setForeground(Color.BLACK);
-        questionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        mainPanel.add(Box.createVerticalStrut(20));
-        mainPanel.add(questionLabel);
+        mainPanel.add(headerPanel);
         mainPanel.add(Box.createVerticalStrut(30));
 
-        // Antworten
+        // --- Frage ---
+        questionLabel = new JLabel("", SwingConstants.CENTER);
+        questionLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
+        questionLabel.setForeground(new Color(70, 120, 200));
+        questionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        mainPanel.add(questionLabel);
+        mainPanel.add(Box.createVerticalStrut(40));
+    }
+
+    // ---------------- PUBLIC API ----------------
+
+    public JPanel getMainPanel() {
+        return mainPanel;
+    }
+
+    public void setOnBackToThemes(Runnable r) {
+        this.onBackToThemes = r;
+    }
+
+    public void showQuestion(String question, List<String> answers, IntConsumer answerHandler) {
+
+        questionLabel.setText(
+                "<html><center>" + question + "</center></html>"
+        );
+
+        // alte Antwortbuttons entfernen
+        mainPanel.removeAll();
+
+        // Header + Abstand wieder hinzufügen
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(Color.WHITE);
+        headerPanel.add(backButton, BorderLayout.EAST);
+        headerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+
+        mainPanel.add(headerPanel);
+        mainPanel.add(Box.createVerticalStrut(30));
+        mainPanel.add(questionLabel);
+        mainPanel.add(Box.createVerticalStrut(40));
+
+        // --- Antwortbuttons ---
+        answerButtons = new JButton[answers.size()];
         Color BUTTON_COLOR = new Color(240, 240, 240);
+
         for (int i = 0; i < answers.size(); i++) {
-            String answer = answers.get(i);
-            JButton btn = new JButton(answer);
-            btn.setBackground(BUTTON_COLOR);
-            btn.setForeground(Color.BLACK);
-            btn.setFont(new Font("SansSerif", Font.BOLD, 16));
-            btn.setFocusPainted(false);
-            btn.setMaximumSize(new Dimension(300, 50));
-            btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-            btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+            JButton button = new JButton(answers.get(i));
+            button.setBackground(BUTTON_COLOR);
+            button.setForeground(new Color(70, 120, 200));
+            button.setFont(new Font("SansSerif", Font.BOLD, 18));
+            button.setFocusPainted(false);
+            button.setAlignmentX(Component.CENTER_ALIGNMENT);
+            button.setMaximumSize(new Dimension(300, 50));
+            button.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+
             final int index = i;
-            btn.addActionListener(e -> {
-                if (answerHandler != null) {
-                    answerHandler.accept(index);
-                }
-            });
-            mainPanel.add(btn);
-            mainPanel.add(Box.createVerticalStrut(15));
-            answerButtons.add(btn);
+            button.addActionListener(e -> answerHandler.accept(index));
+
+            answerButtons[i] = button;
+
+            mainPanel.add(button);
+            mainPanel.add(Box.createVerticalStrut(25));
         }
 
         mainPanel.revalidate();
         mainPanel.repaint();
     }
 
-    // Richtige Antwort markieren
     public void markCorrect(int index) {
-        if (index >= 0 && index < answerButtons.size()) {
-            JButton btn = answerButtons.get(index);
-            btn.setBackground(Color.GREEN);
-        }
+        answerButtons[index].setBackground(Color.GREEN);
+        disableButtons();
     }
 
-    // Falsche Antwort markieren
     public void markWrong(int index) {
-        if (index >= 0 && index < answerButtons.size()) {
-            JButton btn = answerButtons.get(index);
-            btn.setBackground(Color.RED); // rot
-        }
+        answerButtons[index].setBackground(Color.RED);
+        disableButtons();
     }
 
-    public JPanel getMainPanel() {
-        return mainPanel;
+    private void disableButtons() {
+        for (JButton b : answerButtons) {
+            b.setEnabled(false);
+        }
     }
 }
+
 
 
 

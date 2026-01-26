@@ -36,8 +36,9 @@ public class QuestionRepository {
                 String[] answers = new String[]{parts[3].trim(), parts[4].trim(), parts[5].trim(),  parts[6].trim()};
 
                 try {
-                    int correctIndex = Integer.parseInt(parts[7]);
-                    allQuestions.add(new Question(questionText, answers, correctIndex, topic));
+                    int correctIndex = Integer.parseInt(parts[7]) - 1;
+                    Question.Difficulty diff = Question.Difficulty.valueOf(parts[8].toUpperCase());
+                    allQuestions.add(new Question(questionText, answers, correctIndex, topic, diff));
                 } catch (NumberFormatException e) {
                     System.err.println("Fehler beim Parsen der Zeile: " + line);
                 }
@@ -94,7 +95,7 @@ public class QuestionRepository {
                 q.getAnswers()[1],
                 q.getAnswers()[2],
                 q.getAnswers()[3],
-                q.getCorrectIndex()
+                q.getCorrectIndex() + 1
             );
         }
     } catch (IOException e) {

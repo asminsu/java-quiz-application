@@ -24,16 +24,18 @@ public class AdminController {
         loadQuestions();
     }
 
+
     //Fragen laden
     private void loadQuestions() {
         DefaultListModel<String> listModel = view.getListModel();
         listModel.clear();
 
         String topic = (String) view.getThemaDropdown().getSelectedItem();
-        List<Question> questions =  repo.getQuestionsByTopic(topic);
+        List<Question> questions = repo.getQuestionsByTopic(topic);
 
-        for (int i = 0; i<questions.size();i++) {
-            listModel.addElement((i + 1)+". "+questions.get(i).getQuestion());
+        for (int i = 0; i < questions.size(); i++) {
+            Question question = questions.get(i);
+            listModel.addElement((i + 1) + ". " + question.getQuestion() + " [" + question.getDifficulty() + "]");
         }
     }
 
@@ -46,14 +48,23 @@ public class AdminController {
         JTextField a4 = new JTextField();
 
         JComboBox<String> correctBox = new JComboBox<>(new String[]{"0", "1", "2", "3"});
+        JComboBox<Question.Difficulty> difficultyBox = new JComboBox<>(Question.Difficulty.values());
 
         JPanel panel = new JPanel(new java.awt.GridLayout(0, 1));
-        panel.add(new JLabel("Frage:")); panel.add(questionField);
-        panel.add(new JLabel("Antwort A:")); panel.add(a1);
-        panel.add(new JLabel("Antwort B:")); panel.add(a2);
-        panel.add(new JLabel("Antwort C:")); panel.add(a3);
-        panel.add(new JLabel("Antwort D:")); panel.add(a4);
-        panel.add(new JLabel("Index richtige Antwort (0–3):")); panel.add(correctBox);
+        panel.add(new JLabel("Frage:"));
+        panel.add(questionField);
+        panel.add(new JLabel("Antwort A:"));
+        panel.add(a1);
+        panel.add(new JLabel("Antwort B:"));
+        panel.add(a2);
+        panel.add(new JLabel("Antwort C:"));
+        panel.add(a3);
+        panel.add(new JLabel("Antwort D:"));
+        panel.add(a4);
+        panel.add(new JLabel("Index richtige Antwort (0–3):"));
+        panel.add(correctBox);
+        panel.add(new JLabel("Schwierigkeitsgrad:"));
+        panel.add(difficultyBox);
 
         int result = JOptionPane.showConfirmDialog(
                 view.getFrame(),
@@ -73,7 +84,8 @@ public class AdminController {
                             a4.getText()
                     },
                     correctBox.getSelectedIndex(),
-                    (String) view.getThemaDropdown().getSelectedItem()
+                    (String) view.getThemaDropdown().getSelectedItem(),
+                    (Question.Difficulty) difficultyBox.getSelectedItem()
             );
             repo.addQuestion(q);
             loadQuestions();
@@ -100,13 +112,24 @@ public class AdminController {
         JComboBox<String> correctBox = new JComboBox<>(new String[]{"0", "1", "2", "3"});
         correctBox.setSelectedIndex(original.getCorrectIndex());
 
+        JComboBox<Question.Difficulty> difficultyBox = new JComboBox<>(Question.Difficulty.values());
+        difficultyBox.setSelectedItem(original.getDifficulty());
+
         JPanel panel = new JPanel(new java.awt.GridLayout(0, 1));
-        panel.add(new JLabel("Frage:")); panel.add(questionField);
-        panel.add(new JLabel("Antwort A:")); panel.add(a1);
-        panel.add(new JLabel("Antwort B:")); panel.add(a2);
-        panel.add(new JLabel("Antwort C:")); panel.add(a3);
-        panel.add(new JLabel("Antwort D:")); panel.add(a4);
-        panel.add(new JLabel("Index richtige Antwort (0–3):")); panel.add(correctBox);
+        panel.add(new JLabel("Frage:"));
+        panel.add(questionField);
+        panel.add(new JLabel("Antwort A:"));
+        panel.add(a1);
+        panel.add(new JLabel("Antwort B:"));
+        panel.add(a2);
+        panel.add(new JLabel("Antwort C:"));
+        panel.add(a3);
+        panel.add(new JLabel("Antwort D:"));
+        panel.add(a4);
+        panel.add(new JLabel("Index richtige Antwort (0–3):"));
+        panel.add(correctBox);
+        panel.add(new JLabel("Schwierigkeitsgrad:"));
+        panel.add(difficultyBox);
 
         int result = JOptionPane.showConfirmDialog(
                 view.getFrame(),
@@ -117,21 +140,20 @@ public class AdminController {
         );
 
         if (result == JOptionPane.OK_OPTION) {
-            Question updated = new Question(
-                    questionField.getText(),
-                    new String[]{
-                            a1.getText(),
-                            a2.getText(),
-                            a3.getText(),
-                            a4.getText()
-                    },
-                    correctBox.getSelectedIndex(),
-                    topic
-            );
-            repo.updateQuestion(original, updated);
-            loadQuestions();
+            original.setQuestion(questionField.getText());
+            if (result == JOptionPane.OK_OPTION) {
+                // Direkt die Originalfrage editieren
+                original.setQuestion(questionField.getText());
+                original.setAnswers(new String[]{a1.getText(), a2.getText(), a3.getText(), a4.getText()});
+                original.setCorrectIndex(correctBox.getSelectedIndex());
+                original.setDifficulty((Question.Difficulty) difficultyBox.getSelectedItem());
+
+                repo.updateQuestion(original, original);
+                loadQuestions();
+            }
         }
     }
+
     //Frage löschen
     private void deleteSelectedQuestion() {
         int idx = view.getQuestionList().getSelectedIndex();
@@ -152,5 +174,4 @@ public class AdminController {
             loadQuestions();
         }
     }
-
 }
