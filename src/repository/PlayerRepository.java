@@ -2,9 +2,9 @@ package repository;
 
 import model.Player;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.io.*;
 
 public class PlayerRepository {
 
@@ -22,7 +22,7 @@ public class PlayerRepository {
 
     public void add(Player p) {
         players.add(p);
-        saveAll();
+        saveAll(); // speichert jetzt beide Dateien
     }
 
     public void remove(int index) {
@@ -37,16 +37,29 @@ public class PlayerRepository {
         saveAll();
     }
 
+    // --- CSV laden nur aus player.csv ---
     public void loadFromCSV() {
         players.clear();
 
-        File source = playerFile.exists() ? playerFile : highscoreFile;
-        if (!source.exists()) return;
+        if (!playerFile.exists()) {
+            try {
+                playerFile.getParentFile().mkdirs();
+                playerFile.createNewFile();
+                // Header schreiben, falls Datei neu ist
+                try (PrintWriter pw = new PrintWriter(playerFile)) {
+                    pw.println("Name,HighScore");
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+                return;
+            }
+        }
 
-        try (BufferedReader br = new BufferedReader(new FileReader(source))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(playerFile))) {
             br.readLine(); // Header überspringen
             String line;
             while ((line = br.readLine()) != null) {
+                if (line.isBlank()) continue;
                 String[] parts = line.split(",");
                 if (parts.length != 2) continue;
                 String name = parts[0];
@@ -56,24 +69,27 @@ public class PlayerRepository {
         } catch (IOException | NumberFormatException e) {
             e.printStackTrace();
         }
-        if (!playerFile.exists() && source.getName().equals("highscores.csv")) {
-            saveAll();
-        }
     }
 
+    // --- Alles speichern (public) ---
     public void saveAll() {
-        saveToCSV(playerFile);
-        saveToCSV(highscoreFile);
+        saveToCSV(playerFile);     // Primärdatei
+        saveToCSV(highscoreFile);  // Highscore-Datei
     }
 
-    public void saveToCSV(File file) {
+    // --- private Methode für CSV schreiben ---
+    private void saveToCSV(File file) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
             pw.println("Name,HighScore");
             for (Player p : players) {
                 pw.println(p.getName() + "," + p.getHighScore());
             }
-        }  catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 }
+
+
+
+

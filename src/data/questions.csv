@@ -1,4 +1,4 @@
-id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
+id;topic;question;answerA;answerB;answerC;answerD;correctAnswer;difficulty
 1;🔬 Naturwissenschaften;Welche Farbe hat Chlorophyll?;Rot;Blau;Grün;Gelb;3;EASY
 2;🔬 Naturwissenschaften;Welche Gasart produziert eine brennende Kerze hauptsächlich?;Sauerstoff;Kohlenstoffdioxid;Stickstoff;Helium;2;EASY
 3;🔬 Naturwissenschaften;Welches dieser Elemente ist ein Edelgas?;Neon;Sauerstoff;Eisen;Wasserstoff;1;EASY
@@ -19,7 +19,6 @@ id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
 18;🔬 Naturwissenschaften;Was ist die häufigste Form von Kohlenstoff auf der Erde?;Diamant;Graphit;Kohlendioxid;Kohle;2;HARD
 19;🔬 Naturwissenschaften;Wie viele Chromosomen hat ein menschlicher Körper in normalen Zellen?;23;46;44;22;2;HARD
 20;🔬 Naturwissenschaften;Welches Gesetz beschreibt die Beziehung zwischen Stromstärke, Spannung und Widerstand?;Newtons Gesetz;Ohmsches Gesetz;Coulombsches Gesetz;Faradaysches Gesetz;2;HARD
-
 21;📖 Geschichte;Wer war der erste Präsident der Vereinigten Staaten?;George Washington;Thomas Jefferson;John Adams;Benjamin Franklin;1;EASY
 22;📖 Geschichte;In welchem Jahr begann der Zweite Weltkrieg in Europa?;1918;1933;1939;1941;3;EASY
 23;📖 Geschichte;Welche Zivilisation errichtete die Pyramiden von Gizeh?;Sumerer;Ägypter;Hethiter;Assyrer;2;EASY
@@ -40,7 +39,6 @@ id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
 38;📖 Geschichte;Welcher Konflikt prägte die internationale Politik zwischen 1947 und 1991 maßgeblich?;Kalter Krieg;Koreakrieg;Vietnamkrieg;Blockfreie Bewegung;1;HARD
 39;📖 Geschichte;Welche Institution entstand 1957 durch die Römischen Verträge?;UNO;EWG;NATO;OECD;2;HARD
 40;📖 Geschichte;Welches Ereignis markiert historiographisch das Ende der Antike?;Teilung des Römischen Reiches;Untergang Westroms 476;Christianisierung Europas;Justinianische Reformen;2;HARD
-
 41;⚽ Sport;Wie viele Spieler stehen bei einer Fußballmannschaft gleichzeitig auf dem Feld?;9;10;11;12;3;EASY
 42;⚽ Sport;Wie lange dauert ein reguläres Fußballspiel?;60 Minuten;80 Minuten;90 Minuten;100 Minuten;3;EASY
 43;⚽ Sport;Welche Farbe hat die Karte bei einem Platzverweis im Fußball?;Gelb;Blau;Grün;Rot;4;EASY
@@ -61,7 +59,6 @@ id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
 58;⚽ Sport;Wer war der erste Gewinner des Ballon d'Or?;Stanley Matthews;Alfredo Di Stefano;Lionel Messi;Cristiano Ronaldo;1;HARD
 59;⚽ Sport;Welche Taktik im Fußball bedeutet, den Gegner früh unter Druck zu setzen?;Offensivpressing;Tiefenverteidigung;Konterspiel;Flügelspiel;1;HARD
 60;⚽ Sport;Welche Sportart wurde zuerst in den modernen Olympischen Spielen ausgetragen?;Leichtathletik;Schwimmen;Fechten;Ringen;4;HARD
-
 61;🎬 Film & TV;Wer spielte die Hauptrolle im Film „Titanic“?;Brad Pitt;Leonardo DiCaprio;Johnny Depp;Tom Cruise;2;EASY
 62;🎬 Film & TV;Welche Serie spielt in der fiktiven Welt von Westeros?;Vikings;Game of Thrones;The Witcher;Breaking Bad;2;EASY
 63;🎬 Film & TV;Wer ist Harry Potters bester Freund?;Ron Weasley;Draco Malfoy;Neville Longbottom;Hermione Granger;1;EASY
@@ -82,5 +79,4 @@ id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
 78;🎬 Film & TV;Welche Serie handelt von Jugendlichen mit übernatürlichen Kräften?;Euphoria;Stranger Things;Riverdale;Wednesday;2;HARD
 79;🎬 Film & TV;Wie heißt der Animationsfilm mit sprechenden Spielzeugen?;Cars;Shrek;Toy Story;Madagascar;3;HARD
 80;🎬 Film & TV;Welche Serie basiert auf den Büchern von Andrzej Sapkowski?;Vikings;The Witcher;The Wheel of Time;Game of Thrones;2;HARD
-
 
