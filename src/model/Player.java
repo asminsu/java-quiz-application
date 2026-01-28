@@ -26,4 +26,8 @@ public class Player {
     public String toString() {
         return name + " - " + highScore;
     }
+
+    public void addScore(int score) {
+        highScore += score;
+    }
 }

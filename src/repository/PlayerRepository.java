@@ -16,6 +16,15 @@ public class PlayerRepository {
         loadFromCSV();
     }
 
+    public Player findByName(String name) {
+        for (Player player : players) {
+            if (player.getName().equalsIgnoreCase(name)) {
+                return player;
+            }
+        }
+        return null;
+    }
+
     public List<Player> getAll() {
         return players;
     }
