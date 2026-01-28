@@ -14,6 +14,7 @@ public class GameView {
     private JLabel questionLabel;
     private JButton[] answerButtons;
     private Runnable onBackToThemes;
+    private JButton fiftyFiftyButton;
 
     public GameView() {
 
@@ -52,6 +53,16 @@ public class GameView {
 
         mainPanel.add(questionLabel);
         mainPanel.add(Box.createVerticalStrut(40));
+
+        fiftyFiftyButton = new JButton("50:50 Joker");
+        fiftyFiftyButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        fiftyFiftyButton.setBackground(new Color(230, 230, 230));
+        fiftyFiftyButton.setForeground(new Color(70, 120, 200));
+        fiftyFiftyButton.setFocusPainted(false);
+        fiftyFiftyButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        mainPanel.add(fiftyFiftyButton);
+        mainPanel.add(Box.createVerticalStrut(20));
     }
 
     // ---------------- PUBLIC API ----------------
@@ -65,6 +76,12 @@ public class GameView {
     }
 
     public void showQuestion(String question, List<String> answers, IntConsumer answerHandler) {
+        if (answerButtons != null) {
+            for (JButton button : answerButtons) {
+                button.setVisible(true);
+                button.setEnabled(true);
+            }
+        }
 
         questionLabel.setText(
                 "<html><center>" + question + "</center></html>"
@@ -83,6 +100,8 @@ public class GameView {
         mainPanel.add(Box.createVerticalStrut(30));
         mainPanel.add(questionLabel);
         mainPanel.add(Box.createVerticalStrut(40));
+        mainPanel.add(fiftyFiftyButton);
+        mainPanel.add(Box.createVerticalStrut(20));
 
         // --- Antwortbuttons ---
         answerButtons = new JButton[answers.size()];
@@ -125,6 +144,37 @@ public class GameView {
         for (JButton b : answerButtons) {
             b.setEnabled(false);
         }
+    }
+
+    public void hideAnswer(int index) {
+        if (answerButtons == null) return;
+        if (index < 0 || index >= answerButtons.length) return;
+
+        answerButtons[index].setEnabled(false);
+        answerButtons[index].setVisible(false);
+    }
+
+
+    public void disableAnswerButton(int index) {
+        answerButtons[index].setEnabled(false);
+    }
+
+    public void enableAllAnswerButton() {
+        for (JButton b : answerButtons) {
+            b.setEnabled(true);
+        }
+    }
+
+    public JButton getFiftyFiftyButton() {
+        return fiftyFiftyButton;
+    }
+
+    public void disableFiftyFiftyButton() {
+        fiftyFiftyButton.setEnabled(false);
+    }
+
+    public void enableFiftyFiftyButton() {
+        fiftyFiftyButton.setEnabled(true);
     }
 }
 

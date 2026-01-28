@@ -1,5 +1,8 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Question {
     private String question;
     private String[] answers;  //Antwortmöglichkeiten A-D
@@ -13,6 +16,16 @@ public class Question {
         this.correctIndex = correctIndex;
         this.topic = topic;
         this.difficulty = difficulty;
+    }
+
+    public List<Integer> getWrongAnswerIndices() {
+        List<Integer> wrong= new ArrayList<>();
+        for (int i = 0; i < answers.length; i++) {
+            if (i != correctIndex) {
+                wrong.add(i);
+            }
+        }
+        return wrong;
     }
 
     //Getter

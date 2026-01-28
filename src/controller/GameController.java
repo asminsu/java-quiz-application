@@ -3,8 +3,10 @@ package controller;
 import main.MainMenu;
 import model.Highscore;
 import model.Question;
+import model.Player;
 import repository.HighscoreRepository;
 import repository.QuestionRepository;
+import repository.PlayerRepository;
 import view.GameView;
 
 import javax.swing.*;
@@ -19,8 +21,11 @@ public class GameController {
     private int index = 0;
     private int score = 0;
 
+    private boolean fiftyFiftyUsed = false;
+
     private final GameView view;
     private final HighscoreRepository highscoreRepo = new HighscoreRepository();
+    private final PlayerRepository playerRepo = new PlayerRepository();
 
     private final String playerName;
     private final IntConsumer scoreCallback;
@@ -36,6 +41,8 @@ public class GameController {
         questions.sort(Comparator.comparing(Question::getDifficulty));
 
         this.view = new GameView();
+
+        view.getFiftyFiftyButton().addActionListener(e -> useFiftyFifty());
 
         view.setOnBackToThemes(() -> {
             rootPanel.removeAll();
@@ -99,16 +106,45 @@ public class GameController {
 
     private void endGame() {
         highscoreRepo.addHighscore(new Highscore(playerName, score));
+
+        Player player = playerRepo.findByName(playerName);
+        if (player == null) {
+            player = new Player(playerName, score);
+            playerRepo.add(player);
+        }else {
+            player.addScore(score);
+            playerRepo.add(player);
+        }
         scoreCallback.accept(score);
 
         JOptionPane.showMessageDialog(
                 rootPanel,
                 "Spiel beendet!\n" + playerName + " hat " + score + " Punkte erreicht."
         );
-
         rootPanel.removeAll();
         MainMenu.showMainMenu(playerName);
         rootPanel.revalidate();
         rootPanel.repaint();
+    }
+
+    private void useFiftyFifty() {
+        if (fiftyFiftyUsed) return;
+
+        Question q = questions.get(index);
+        int correct = q.getCorrectIndex();
+
+        List<Integer> wrongIndices = new java.util.ArrayList<>();
+        for (int i = 0; i < q.getAnswers().length; i++) {
+            if (i != correct) {
+                wrongIndices.add(i);
+            }
+        }
+        java.util.Collections.shuffle(wrongIndices);
+
+        view.hideAnswer(wrongIndices.get(0).intValue());
+        view.hideAnswer(wrongIndices.get(1).intValue());
+
+        fiftyFiftyUsed = true;
+        view.getFiftyFiftyButton().setEnabled(false);
     }
 }

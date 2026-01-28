@@ -30,7 +30,7 @@ public class AdminView extends JPanel {
         backButton.setBackground(BABY_BLUE);
         backButton.setForeground(BACKGROUND_BLUE);
         backButton.setFocusPainted(false);
-        backButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(backButton);
 
         add(Box.createVerticalStrut(15));
