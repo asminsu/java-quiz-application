@@ -23,6 +23,10 @@ public class GameController {
 
     private boolean fiftyFiftyUsed = false;
 
+    private final boolean timeLimitEnabled;
+    private Timer questionTimer;
+    private int remainingSeconds;
+
     private final GameView view;
     private final HighscoreRepository highscoreRepo = new HighscoreRepository();
     private final PlayerRepository playerRepo = new PlayerRepository();
@@ -31,10 +35,11 @@ public class GameController {
     private final IntConsumer scoreCallback;
     private final JPanel rootPanel;
 
-    public GameController(String theme, String playerName, JPanel rootPanel, IntConsumer scoreCallback) {
+    public GameController(String theme, String playerName, JPanel rootPanel, IntConsumer scoreCallback, boolean timeLimitEnabled) {
         this.playerName = playerName;
         this.scoreCallback = scoreCallback;
         this.rootPanel = rootPanel;
+        this.timeLimitEnabled = timeLimitEnabled;
 
         // Fragen laden & nach Schwierigkeit sortieren
         this.questions = new QuestionRepository().getQuestionsByTopic(theme);
@@ -69,6 +74,9 @@ public class GameController {
     }
 
     private void loadNextQuestion() {
+        if (questionTimer != null) {
+            questionTimer.stop();
+        }
         if (index >= questions.size()) {
             endGame();
             return;
@@ -78,9 +86,41 @@ public class GameController {
         List<String> answers = Arrays.asList(q.getAnswers());
 
         view.showQuestion(q.getQuestion(), answers, this::handleAnswer);
+        if (timeLimitEnabled) {
+            startTimer();
+        }
+    }
+
+    private void startTimer() {
+        remainingSeconds = 30;
+        view.updateTimer(remainingSeconds);
+
+        questionTimer = new Timer(1000, e -> {
+            remainingSeconds--;
+            view.updateTimer(remainingSeconds);
+
+            if (remainingSeconds <= 0) {
+                questionTimer.stop();
+                timeRanOut();
+            }
+        });
+        questionTimer.start();
+    }
+
+    private void timeRanOut() {
+        view.disableAllAnswers();
+
+        JOptionPane.showMessageDialog(
+                rootPanel,
+                "⏰ Zeit abgelaufen!\\nSpiel beendet."
+        );
+        endGame();
     }
 
     private void handleAnswer(int selectedIndex) {
+        if (questionTimer  != null) {
+            questionTimer.stop();
+        }
         Question q = questions.get(index);
 
         if (selectedIndex == q.getCorrectIndex()) {

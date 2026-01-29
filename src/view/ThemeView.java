@@ -9,6 +9,8 @@ public class ThemeView {
     private final JPanel mainPanel;
     private final JButton backButton;
 
+    JToggleButton timeToggle = new JToggleButton("⏱ Zeitlimit: AUS");
+
     public ThemeView(String title, List<String> themen) {
 
         // 🔹 WICHTIG: BoxLayout setzen
@@ -69,6 +71,19 @@ public class ThemeView {
             mainPanel.add(button);
             mainPanel.add(Box.createVerticalStrut(25));
         }
+        mainPanel.add(Box.createVerticalStrut(30));
+        timeToggle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        timeToggle.setFont(new Font("SansSerif", Font.BOLD, 16));
+        timeToggle.setFocusPainted(false);
+        mainPanel.add(timeToggle);
+
+        timeToggle.addActionListener(e -> {
+            if (timeToggle.isSelected()) {
+                timeToggle.setText("⏱ Zeitlimit: EIN");
+            }  else {
+                timeToggle.setText("⏱ Zeitlimit: AUS");
+            }
+        });
     }
 
     public JPanel getMainPanel() {
@@ -77,6 +92,10 @@ public class ThemeView {
 
     public JButton getBackButton() {
         return backButton;
+    }
+
+    public boolean isTimeLimitEnabled() {
+        return timeToggle.isSelected();
     }
 }
 

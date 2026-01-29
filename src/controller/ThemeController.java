@@ -33,11 +33,13 @@ public class ThemeController {
                 button.addActionListener(e -> {
                     rootPanel.removeAll();
                     // Spiel starten
+                    boolean timeLimit = view.isTimeLimitEnabled();
                     new GameController(
                             thema,
                             playerName,
                             rootPanel,
-                            MainMenu::setLastScore
+                            MainMenu::setLastScore,
+                            timeLimit
                     );
                     rootPanel.revalidate();
                     rootPanel.repaint();

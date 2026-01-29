@@ -15,8 +15,12 @@ public class GameView {
     private JButton[] answerButtons;
     private Runnable onBackToThemes;
     private JButton fiftyFiftyButton;
+    private JLabel timerLabel;
 
     public GameView() {
+        timerLabel = new JLabel("");
+        timerLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        timerLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // 🔹 Grundlayout wie ThemeView
         mainPanel = new JPanel();
@@ -103,6 +107,9 @@ public class GameView {
         mainPanel.add(fiftyFiftyButton);
         mainPanel.add(Box.createVerticalStrut(20));
 
+        mainPanel.add(timerLabel);
+        mainPanel.add(Box.createVerticalStrut(15));
+
         // --- Antwortbuttons ---
         answerButtons = new JButton[answers.size()];
         Color BUTTON_COLOR = new Color(240, 240, 240);
@@ -175,6 +182,16 @@ public class GameView {
 
     public void enableFiftyFiftyButton() {
         fiftyFiftyButton.setEnabled(true);
+    }
+
+    public void updateTimer(int seconds) {
+        timerLabel.setText("⏱ Zeit: " + seconds + " s");
+    }
+
+    public void disableAllAnswers() {
+        for (JButton b : answerButtons) {
+            b.setEnabled(false);
+        }
     }
 }
 
