@@ -74,9 +74,6 @@ public class GameController {
     }
 
     private void loadNextQuestion() {
-        if (questionTimer != null) {
-            questionTimer.stop();
-        }
         if (index >= questions.size()) {
             endGame();
             return;
@@ -145,17 +142,9 @@ public class GameController {
     }
 
     private void endGame() {
-        highscoreRepo.addHighscore(new Highscore(playerName, score));
-
-        Player player = playerRepo.findByName(playerName);
-        if (player == null) {
-            player = new Player(playerName, score);
-            playerRepo.add(player);
-        }else {
-            player.addScore(score);
-            playerRepo.add(player);
-        }
+        playerRepo.updateHighScore(playerName, score);
         scoreCallback.accept(score);
+
 
         JOptionPane.showMessageDialog(
                 rootPanel,

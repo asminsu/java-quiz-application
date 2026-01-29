@@ -71,19 +71,31 @@ public class ThemeView {
             mainPanel.add(button);
             mainPanel.add(Box.createVerticalStrut(25));
         }
-        mainPanel.add(Box.createVerticalStrut(30));
         timeToggle.setAlignmentX(Component.CENTER_ALIGNMENT);
         timeToggle.setFont(new Font("SansSerif", Font.BOLD, 16));
         timeToggle.setFocusPainted(false);
+        timeToggle.setBorderPainted(false);
+        timeToggle.setOpaque(true);
+        timeToggle.setBackground(new Color(230, 235, 245));
+        timeToggle.setForeground(new Color(70, 120, 200));
+        timeToggle.setMaximumSize(new Dimension(260, 45));
+
+        mainPanel.add(Box.createVerticalStrut(30));
         mainPanel.add(timeToggle);
+
 
         timeToggle.addActionListener(e -> {
             if (timeToggle.isSelected()) {
-                timeToggle.setText("⏱ Zeitlimit: EIN");
-            }  else {
-                timeToggle.setText("⏱ Zeitlimit: AUS");
+                timeToggle.setText("⏱ Zeitlimit EIN");
+                timeToggle.setBackground(new Color(70, 120, 200));
+                timeToggle.setForeground(Color.WHITE);
+            } else {
+                timeToggle.setText("⏱ Zeitlimit AUS");
+                timeToggle.setBackground(new Color(230, 235, 245));
+                timeToggle.setForeground(new Color(70, 120, 200));
             }
         });
+
     }
 
     public JPanel getMainPanel() {

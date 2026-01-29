@@ -10,85 +10,72 @@ public class PlayerRepository {
 
     private final List<Player> players = new ArrayList<>();
     private final File playerFile = new File("src/data/player.csv");
-    private final File highscoreFile = new File("src/data/highscores.csv");
 
     public PlayerRepository() {
         loadFromCSV();
     }
 
     public Player findByName(String name) {
-        for (Player player : players) {
-            if (player.getName().equalsIgnoreCase(name)) {
-                return player;
+        for (Player p : players) {
+            if (p.getName().equalsIgnoreCase(name)) {
+                return p;
             }
         }
         return null;
     }
 
-    public List<Player> getAll() {
-        return players;
-    }
-
     public void add(Player p) {
         players.add(p);
-        saveAll(); // speichert jetzt beide Dateien
+        saveToCSV();
     }
 
-    public void remove(int index) {
-        players.remove(index);
-        saveAll();
+    public void update(Player p) {
+        saveToCSV();
     }
 
-    public void update(int index, String newName, int newScore) {
-        Player p = players.get(index);
-        p.setName(newName);
-        p.setHighScore(newScore);
-        saveAll();
+    public void updateHighScore(String name, int newScore) {
+        Player p = findByName(name);
+        if (p == null) {
+            p = new Player(name, newScore);
+            players.add(p);
+        }  else {
+            if (newScore > p.getHighScore()) {
+                p.setHighScore(newScore);
+            }
+        }
+        saveToCSV();
     }
 
-    // --- CSV laden nur aus player.csv ---
-    public void loadFromCSV() {
+    private void loadFromCSV() {
         players.clear();
 
         if (!playerFile.exists()) {
             try {
                 playerFile.getParentFile().mkdirs();
-                playerFile.createNewFile();
-                // Header schreiben, falls Datei neu ist
                 try (PrintWriter pw = new PrintWriter(playerFile)) {
                     pw.println("Name,HighScore");
                 }
             } catch (IOException e) {
                 e.printStackTrace();
-                return;
             }
+            return;
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(playerFile))) {
-            br.readLine(); // Header überspringen
+            br.readLine(); // Header
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.isBlank()) continue;
                 String[] parts = line.split(",");
-                if (parts.length != 2) continue;
-                String name = parts[0];
-                int score = Integer.parseInt(parts[1]);
-                players.add(new Player(name, score));
+                players.add(new Player(parts[0], Integer.parseInt(parts[1])));
             }
-        } catch (IOException | NumberFormatException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    // --- Alles speichern (public) ---
-    public void saveAll() {
-        saveToCSV(playerFile);     // Primärdatei
-        saveToCSV(highscoreFile);  // Highscore-Datei
-    }
-
-    // --- private Methode für CSV schreiben ---
-    private void saveToCSV(File file) {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
+    private void saveToCSV() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(playerFile))) {
             pw.println("Name,HighScore");
             for (Player p : players) {
                 pw.println(p.getName() + "," + p.getHighScore());
@@ -97,8 +84,16 @@ public class PlayerRepository {
             e.printStackTrace();
         }
     }
-}
 
+    public List<Player> getAll() {
+        return players;
+    }
+
+    public void remove(int index) {
+        players.remove(index);
+        saveToCSV();
+    }
+}
 
 
 

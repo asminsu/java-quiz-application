@@ -70,7 +70,7 @@ public class ProfileController {
         p.setName(newName);
         p.setHighScore(newScore);
 
-        repo.saveAll(); // Speichert wieder beide CSV-Dateien
+         // Speichert wieder beide CSV-Dateien
         loadPlayers();
     }
 
