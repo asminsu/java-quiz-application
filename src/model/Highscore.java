@@ -1,5 +1,4 @@
 package model;
-import java.time.LocalDateTime;
 
 public class Highscore {
     private String name;

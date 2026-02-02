@@ -3,29 +3,24 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.util.function.IntConsumer;
 
 
 public class GameView {
-    protected JFrame frame;
-    protected JPanel panel;
-    protected JLabel questionLabel;
-    protected JButton[] answerButtons;
-    protected IntConsumer answerHandler;
 
-    private final Color BUTTON_COLOR = new  Color(220, 240, 255);
+    private static final Color BUTTON_COLOR = new Color(220, 240, 255);
 
-
+    private final JFrame frame;
+    private final JPanel panel;
+    private final JLabel questionLabel;
+    private final JButton[] answerButtons;
 
     public GameView() {
         frame = new JFrame("Quiz");
         frame.setSize(400, 600);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
-
-
+        
         panel = new JPanel();
         panel.setBackground(Color.WHITE);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -59,22 +54,24 @@ public class GameView {
         questionLabel.setText("<html><center>" + question + "</center></html>");
 
         for (int i = 0; i < answers.length; i++) {
-            int idx = i;
-            answerButtons[i].setText(answers[i]);
+            JButton button = answerButtons[i];
+            int answerIndex = i;
 
-            for (ActionListener listener : answerButtons[i].getActionListeners()) {
-                answerButtons[i].removeActionListener(listener);
+            button.setText(answers[i]);
+
+            // Alte Listener entfernen, um doppelte Aufrufe zu vermeiden
+            for (var listener : button.getActionListeners()) {
+                button.removeActionListener(listener);
             }
-            answerButtons[i].addActionListener(_ -> answerHandler.accept(idx));
+
+            button.addActionListener(e -> answerHandler.accept(answerIndex));
         }
         resetButtonColors();
     }
-    public void resetButtonColors() {
-        for (JButton b : answerButtons) b.setBackground(BUTTON_COLOR);
-    }
-
-    public void setanswerHandler(IntConsumer handler) {
-        this.answerHandler = handler;
+    private void resetButtonColors() {
+        for (JButton button : answerButtons) {
+            button.setBackground(BUTTON_COLOR);
+        }
     }
 
     public void showEndMessage(String text) {

@@ -1,18 +1,12 @@
 package main;
 
 import controller.*;
-import model.Highscore;
-import model.Question;
 import repository.HighscoreRepository;
 import repository.QuestionRepository;
-import view.AdminDashboardView;
-import view.AdminView;
 import view.CreditsView;
-import view.ProfileView;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
 
 public class MainMenu {
     private static HighscoreRepository highscoreRepository = new HighscoreRepository();

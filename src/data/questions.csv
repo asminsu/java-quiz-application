@@ -1,4 +1,4 @@
-id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
+id;topic;question;answerA;answerB;answerC;answerD;correctAnswer
 1;🔬 Naturwissenschaften;Was ist die chemische Formel von Wasser?;CO2;H2O;O2;NaCl;2
 2;🔬 Naturwissenschaften;Welcher Planet ist der Sonne am nächsten?;Venus;Mars;Merkur;Erde;3
 3;🔬 Naturwissenschaften;Welche Einheit misst elektrische Stromstärke?;Volt;Ohm;Ampere;Watt;3
