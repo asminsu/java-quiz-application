@@ -1,6 +1,7 @@
 package repository;
 
 import model.Highscore;
+import model.Player;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.List;
 public class HighscoreRepository {
 
     private final File file = new File("src/data/highscores.csv");
+    private final File playerFile = new File("src/data/player.csv");
     private final List<Highscore> highscores;
 
     public HighscoreRepository() {
@@ -18,7 +20,7 @@ public class HighscoreRepository {
             try {
                 file.getParentFile().mkdirs();
                 try (PrintWriter pw = new PrintWriter(file)) {
-                    pw.println("name,score");
+                    pw.println("Name,Score");
                 }
             } catch (IOException e) {
                 e.printStackTrace();
@@ -47,8 +49,23 @@ public class HighscoreRepository {
     }
 
     private void saveToCSV() {
+        // Highscores speichern
         try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
-            pw.println("name,score");
+            pw.println("Name,Score");
+            for (Highscore h : highscores) {
+                pw.println(h.getName() + "," + h.getScore());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Auch Player CSV synchronisieren
+        saveToPlayerCSV();
+    }
+
+    private void saveToPlayerCSV() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(playerFile))) {
+            pw.println("Name,HighScore");
             for (Highscore h : highscores) {
                 pw.println(h.getName() + "," + h.getScore());
             }

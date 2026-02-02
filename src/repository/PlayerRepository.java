@@ -27,14 +27,15 @@ public class PlayerRepository {
     public void add(Player p) {
         players.add(p);
         saveToCSV();
+        syncHighscoresCSV();
     }
 
     public void update(Player p) {
         saveToCSV();
-        saveHighscoresToCSV();
+        syncHighscoresCSV();
     }
 
-    private void saveHighscoresToCSV() {
+    private void syncHighscoresCSV() {
         File highscoreFile = new File("src/data/highscores.csv");
 
         try (PrintWriter pw = new PrintWriter(new FileWriter(highscoreFile))) {
@@ -52,12 +53,13 @@ public class PlayerRepository {
         if (p == null) {
             p = new Player(name, newScore);
             players.add(p);
-        }  else {
+        } else {
             if (newScore > p.getHighScore()) {
                 p.setHighScore(newScore);
             }
         }
         saveToCSV();
+        syncHighscoresCSV();
     }
 
     private void loadFromCSV() {
@@ -106,6 +108,7 @@ public class PlayerRepository {
     public void remove(int index) {
         players.remove(index);
         saveToCSV();
+        syncHighscoresCSV();
     }
 }
 
