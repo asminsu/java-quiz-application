@@ -10,8 +10,6 @@ import java.util.stream.Collectors;
 public class QuestionRepository {
 
     private static final String CSV_FILE = "src/data/questions.csv";
-    private static final String DELIMITER = ";";
-    private static final int EXPECTED_COLUMNS = 8;
 
     private final List<Question> allQuestions;
 
@@ -26,25 +24,28 @@ public class QuestionRepository {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(CSV_FILE))) {
             // Header-Zeile überspringen
-            String _ = reader.readLine();
+            reader.readLine();
 
             String line;
-            boolean firstLine = true;
-            while ((line = br.readLine()) != null) {
-                if (firstLine) {
-                    firstLine = false;
-                    continue;
-                }
-                String[] parts = line.split(";", -1); //auch leere Felder
-                if (parts.length < 8) continue;//damit alle Felder da sind
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(";", -1);
+                if (parts.length < 8) continue;
 
                 String topic = parts[1].trim();
                 String questionText = parts[2].trim();
-                String[] answers = new String[]{parts[3].trim(), parts[4].trim(), parts[5].trim(),  parts[6].trim()};
+                String[] answers = new String[]{parts[3].trim(), parts[4].trim(), parts[5].trim(), parts[6].trim()};
 
                 try {
-                    int correctIndex = Integer.parseInt(parts[7]);
-                    allQuestions.add(new Question(questionText, answers, correctIndex, topic));
+                    // CSV verwendet 1-basierte Indizes (1-4), intern 0-basiert (0-3)
+                    int correctIndex = Integer.parseInt(parts[7].trim()) - 1;
+                    // Standard-Difficulty ist MEDIUM, wenn nicht in CSV vorhanden
+                    Question.Difficulty difficulty = Question.Difficulty.MEDIUM;
+                    if (parts.length > 8 && !parts[8].trim().isEmpty()) {
+                        try {
+                            difficulty = Question.Difficulty.valueOf(parts[8].trim().toUpperCase());
+                        } catch (IllegalArgumentException ignored) {}
+                    }
+                    allQuestions.add(new Question(questionText, answers, correctIndex, topic, difficulty));
                 } catch (NumberFormatException e) {
                     System.err.println("Fehler beim Parsen der Zeile: " + line);
                 }
@@ -96,6 +97,7 @@ public class QuestionRepository {
             pw.println("id,topic,question,answerA,answerB,answerC,answerD,correctAnswer");
             int id = 1;
             for (Question q : allQuestions) {
+                // Intern 0-basiert, in CSV 1-basiert speichern
                 pw.printf("%d;%s;%s;%s;%s;%s;%s;%d%n",
                 id++,
                 q.getTopic(),
@@ -104,7 +106,7 @@ public class QuestionRepository {
                 q.getAnswers()[1],
                 q.getAnswers()[2],
                 q.getAnswers()[3],
-                q.getCorrectIndex()
+                q.getCorrectIndex() + 1
             );
         }
     } catch (IOException e) {

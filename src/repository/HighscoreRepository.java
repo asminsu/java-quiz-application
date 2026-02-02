@@ -4,34 +4,39 @@ import model.Highscore;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class HighscoreRepository {
 
     private final File file = new File("src/data/highscores.csv");
+    private final List<Highscore> highscores;
 
     public HighscoreRepository() {
+        this.highscores = new ArrayList<>();
         if (!file.exists()) {
             try {
                 file.getParentFile().mkdirs();
                 try (PrintWriter pw = new PrintWriter(file)) {
-                    pw.println("Name,Score");
+                    pw.println("name,score");
                 }
             } catch (IOException e) {
                 e.printStackTrace();
             }
         }
+        loadFromCSV();
     }
-    public List<Highscore> getHighscores() {
-        List<Highscore> highscores = new ArrayList<>();
 
+    private void loadFromCSV() {
+        highscores.clear();
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            br.readLine();
+            br.readLine(); // Header überspringen
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.isBlank()) continue;
 
                 String[] parts = line.split(",");
+                if (parts.length < 2) continue;
                 String name = parts[0];
                 int score = Integer.parseInt(parts[1]);
                 highscores.add(new Highscore(name, score));
@@ -39,15 +44,48 @@ public class HighscoreRepository {
         } catch (IOException | NumberFormatException e) {
             e.printStackTrace();
         }
-        return highscores;
     }
 
-    public void addHighscore(Highscore h) {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(file, true))) {
-            pw.println(h.getName() + "," + h.getScore());
+    private void saveToCSV() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
+            pw.println("name,score");
+            for (Highscore h : highscores) {
+                pw.println(h.getName() + "," + h.getScore());
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-}
 
+    public Highscore findByName(String name) {
+        return highscores.stream()
+                .filter(hs -> hs.getName().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void updateOrAddHighscore(String name, int newScore) {
+        Highscore existing = findByName(name);
+        if (existing != null) {
+            // Nur aktualisieren wenn neuer Score höher ist
+            if (newScore > existing.getScore()) {
+                existing.setScore(newScore);
+                saveToCSV();
+            }
+        } else {
+            highscores.add(new Highscore(name, newScore));
+            saveToCSV();
+        }
+    }
+
+    public void addHighscore(Highscore h) {
+        highscores.add(h);
+        saveToCSV();
+    }
+
+    public List<Highscore> getHighscores() {
+        return highscores.stream()
+                .sorted(Comparator.comparingInt(Highscore::getScore).reversed())
+                .toList();
+    }
+}

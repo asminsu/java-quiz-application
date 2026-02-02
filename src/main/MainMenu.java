@@ -2,11 +2,7 @@ package main;
 
 import controller.*;
 import model.Highscore;
-import model.Question;
 import repository.HighscoreRepository;
-import repository.QuestionRepository;
-import view.AdminDashboardView;
-import view.AdminView;
 import view.CreditsView;
 
 import javax.swing.*;
@@ -105,6 +101,13 @@ public class MainMenu {
             if (name.isEmpty()) {
                 JOptionPane.showMessageDialog(nameFrame, "Bitte gib deinen Namen ein!");
             } else {
+                // Existierenden Score laden
+                var existingHighscore = highscoreRepository.findByName(name);
+                if (existingHighscore != null) {
+                    lastScore = existingHighscore.getScore();
+                } else {
+                    lastScore = 0;
+                }
                 nameFrame.dispose();
                 showMainMenu(name);
             }
