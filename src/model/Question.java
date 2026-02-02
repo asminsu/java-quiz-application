@@ -57,7 +57,7 @@ public class Question {
         };
     }
 
-    //BRAUCHE ICH DAS ?
+
     public void setQuestion(String question) {
         this.question = question;
     }

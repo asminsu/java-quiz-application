@@ -5,7 +5,10 @@ import model.Player;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Repository für die Verwaltung von Spielerdaten.
+ * Synchronisiert automatisch mit highscores.csv bei jeder Änderung.
+ */
 public class PlayerRepository {
 
     private final List<Player> players = new ArrayList<>();
@@ -35,6 +38,11 @@ public class PlayerRepository {
         syncHighscoresCSV();
     }
 
+    /**
+     * Aktualisiert den Highscore eines Spielers.
+     * Erstellt einen neuen Spieler falls nicht vorhanden.
+     * Score wird nur erhöht, wenn newScore > aktueller Highscore.
+     */
     private void syncHighscoresCSV() {
         File highscoreFile = new File("src/data/highscores.csv");
 

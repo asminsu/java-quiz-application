@@ -8,7 +8,12 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class HighscoreRepository {
+/**
+ * Repository für die Verwaltung von Highscores.
+ * Speichert Highscores in einer CSV-Datei und synchronisiert automatisch mit player.csv.
+ */
+
+ public class HighscoreRepository {
 
     private final File file = new File("src/data/highscores.csv");
     private final File playerFile = new File("src/data/player.csv");
@@ -100,6 +105,9 @@ public class HighscoreRepository {
         saveToCSV();
     }
 
+    /**
+     * Gibt alle Highscores sortiert nach Punktzahl (absteigend) zurück.
+     */
     public List<Highscore> getHighscores() {
         return highscores.stream()
                 .sorted(Comparator.comparingInt(Highscore::getScore).reversed())
