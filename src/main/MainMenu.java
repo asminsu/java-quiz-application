@@ -25,14 +25,14 @@ public class MainMenu {
     private static final Color TEXT_WHITE = Color.WHITE;
 
     // Aktueller Score und Spieler
-    private static int lastScore = 0;
+    private static final int lastScore = 0;
     private static String currentPlayerName;
 
     // Buttons
     private static JButton highscoreButtonRef;
     private static JButton adminButtonRef;
 
-    public static void main(String[] args) {
+    static void main() {
         showNameInputWindow();
     }
 
@@ -74,8 +74,8 @@ public class MainMenu {
     }
 
     /** Erstellt einen Button mit Farbanpassung */
-    static JButton createColoredButton(String text) {
-        JButton btn = new JButton(text);
+    static JButton createColoredButton() {
+        JButton btn = new JButton("▶️ Spiel starten");
         btn.setBackground(BACKGROUND_BLUE);
         btn.setForeground(TEXT_WHITE);
         btn.setFont(new Font("SansSerif", Font.BOLD, 18));
@@ -134,7 +134,7 @@ public class MainMenu {
         bg.add(okButton);
         bg.add(Box.createVerticalGlue());
 
-        okButton.addActionListener(e -> {
+        okButton.addActionListener(_ -> {
             String name = nameField.getText().trim();
             if (name.isEmpty()) {
                 JOptionPane.showMessageDialog(nameFrame, "Bitte gib deinen Namen ein!");
@@ -185,7 +185,7 @@ public class MainMenu {
         adminButtonRef.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         // Admin Login
-        adminButtonRef.addActionListener(e -> {
+        adminButtonRef.addActionListener(_ -> {
             JPanel panel = new JPanel();
             panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
             panel.setBackground(Color.WHITE);
@@ -269,7 +269,7 @@ public class MainMenu {
         // ----------------------------
         JPanel middlePanel = new JPanel();
         middlePanel.setBackground(Color.WHITE);
-        JButton startButton = createColoredButton("▶️ Spiel starten");
+        JButton startButton = createColoredButton();
         startButton.setBackground(new Color(220, 240, 255));
         startButton.setForeground(Color.BLACK);
         startButton.setFocusPainted(false);
@@ -279,7 +279,7 @@ public class MainMenu {
         startButton.setContentAreaFilled(true);
         middlePanel.add(startButton);
 
-        startButton.addActionListener(e -> {
+        startButton.addActionListener(_ -> {
             rootPanel.removeAll();
             new ThemeController(name, rootPanel);
             rootPanel.revalidate();
@@ -308,7 +308,7 @@ public class MainMenu {
         rootPanel.add(Box.createVerticalStrut(50));
 
         // Highscore Button Aktion
-        highscoreButtonRef.addActionListener(e -> {
+        highscoreButtonRef.addActionListener(_ -> {
             List<Player> allPlayers = playerRepo.getAll();
             StringBuilder sb = new StringBuilder();
 
@@ -335,7 +335,7 @@ public class MainMenu {
         // Credits Panel
         // ----------------------------
         CreditsView creditsView = new CreditsView();
-        CreditsController creditsController = new CreditsController(creditsView, frame);
+        new CreditsController(creditsView, frame);
 
         JPanel bottomPanel = new JPanel();
         bottomPanel.setBackground(Color.WHITE);
