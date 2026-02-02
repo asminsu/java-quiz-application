@@ -1,5 +1,6 @@
 package controller;
 
+import main.MainMenu;
 import model.Player;
 import repository.PlayerRepository;
 import view.ProfileView;
@@ -69,8 +70,9 @@ public class ProfileController {
 
         p.setName(newName);
         p.setHighScore(newScore);
-
-         // Speichert wieder beide CSV-Dateien
+        repo.update(p);
+        MainMenu.setLastScore(newScore);
+        MainMenu.updateHighscoreButton();
         loadPlayers();
     }
 

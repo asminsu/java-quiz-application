@@ -31,6 +31,20 @@ public class PlayerRepository {
 
     public void update(Player p) {
         saveToCSV();
+        saveHighscoresToCSV();
+    }
+
+    private void saveHighscoresToCSV() {
+        File highscoreFile = new File("src/data/highscores.csv");
+
+        try (PrintWriter pw = new PrintWriter(new FileWriter(highscoreFile))) {
+            pw.println("Name,Score");
+            for (Player p : players) {
+                pw.println(p.getName() + "," + p.getHighScore());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void updateHighScore(String name, int newScore) {

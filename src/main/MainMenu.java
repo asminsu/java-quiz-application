@@ -1,8 +1,8 @@
 package main;
 
 import controller.*;
-import model.Highscore;
-import repository.HighscoreRepository;
+import model.Player;
+import repository.PlayerRepository;
 import view.CreditsView;
 
 import javax.swing.*;
@@ -11,7 +11,7 @@ import java.awt.*;
 import java.util.List;
 
 public class MainMenu {
-    private static final HighscoreRepository highscoreRepository = new HighscoreRepository();
+    private static final PlayerRepository playerRepo = new PlayerRepository();
 
     // Farben
     private static final Color BACKGROUND_BLUE = new Color(70, 120, 200);
@@ -20,24 +20,38 @@ public class MainMenu {
     private static int lastScore = 0;
     private static JButton highscoreButtonRef;
     private static JButton adminButtonRef;
+    private static String currentPlayerName;
 
     public static void main(String[] args) {
         showNameInputWindow();
     }
 
     // --- Highscore Button Update ---
-    static void updateHighscoreButton() {
+    public static void updateHighscoreButton() {
         if (highscoreButtonRef == null) return;
+        int displayScore = lastScore;
 
-        highscoreButtonRef.setText("<html><center>" +
-                "<span style='color:#4678C8; font-size:28px;'>🏆</span> " +
-                "<span style='color:black; font-size:22px;'>Highscore</span><br>" +
-                "<span style='color:#4678C8; font-size:22px;'>" + lastScore + " Punkte</span>" +
-                "</center></html>");
+        // Den Spieler aus dem Repository holen
+        Player p = playerRepo.findByName(currentPlayerName);
+        if (p != null && p.getHighScore() > displayScore) {
+            displayScore = p.getHighScore();
+        }
+
+        highscoreButtonRef.setText(
+                "<html><center>" +
+                        "<span style='color:#4678C8; font-size:28px;'>🏆</span> " +
+                        "<span style='color:black; font-size:22px;'>Highscore</span><br>" +
+                        "<span style='color:#4678C8; font-size:22px;'>" + displayScore + " Punkte</span>" +
+                        "</center></html>");
     }
 
+
     public static void setLastScore(int score) {
-        lastScore = score;
+        Player p = playerRepo.findByName(currentPlayerName);
+        if (p != null && score > p.getHighScore()) {
+            p.setHighScore(score);
+            playerRepo.update(p);
+        }
         updateHighscoreButton();
     }
 
@@ -102,9 +116,14 @@ public class MainMenu {
             if (name.isEmpty()) {
                 JOptionPane.showMessageDialog(nameFrame, "Bitte gib deinen Namen ein!");
             } else {
+                currentPlayerName = name;
+                if (playerRepo.findByName(name) == null) {
+                    playerRepo.add(new Player(name, 0));
+                }
                 nameFrame.dispose();
                 showMainMenu(name);
             }
+
         });
 
         nameFrame.setVisible(true);
@@ -272,18 +291,26 @@ public class MainMenu {
         rootPanel.add(Box.createVerticalStrut(50));
 
         highscoreButtonRef.addActionListener(e -> {
-            List<Highscore> highscores = highscoreRepository.getHighscores();
-            StringBuilder stringBuilder = new StringBuilder();
-            for (Highscore highscore : highscores) {
-                stringBuilder.append(highscore.getName())
-                        .append(" - ")
-                        .append(highscore.getScore())
-                        .append("\n");
+            List<Player> allPlayers = playerRepo.getAll();
+            StringBuilder sb = new StringBuilder();
+
+            // Sortiert nach Highscore
+            allPlayers.stream()
+                    .sorted((p1, p2) -> Integer.compare(p2.getHighScore(), p1.getHighScore()))
+                    .forEach(p -> sb.append(p.getName())
+                            .append(" - ")
+                            .append(p.getHighScore())
+                            .append("\n"));
+
+            // Aktueller Spieler
+            Player current = playerRepo.findByName(currentPlayerName);
+            if (current != null) {
+                sb.append("\nDein aktueller Score: ").append(current.getHighScore());
+            } else {
+                sb.append("\nDein aktueller Score: Noch nicht gesetzt!");
             }
-            if(lastScore > 0) {
-                stringBuilder.append("\nDein aktueller Score: ").append(lastScore);
-            }
-            JOptionPane.showMessageDialog(rootPanel, stringBuilder.toString(), "Highscores", JOptionPane.INFORMATION_MESSAGE);
+
+            JOptionPane.showMessageDialog(frame, sb.toString(), "Highscores", JOptionPane.INFORMATION_MESSAGE);
         });
 
         // --- Credits Panel ---
