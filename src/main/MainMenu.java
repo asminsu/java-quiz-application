@@ -25,7 +25,7 @@ public class MainMenu {
     }
 
     // --- Highscore Button Update ---
-    static void updateHighscoreButton() {
+    public static void updateHighscoreButton() {
         if (highscoreButtonRef == null) return;
 
         highscoreButtonRef.setText("<html><center>" +
