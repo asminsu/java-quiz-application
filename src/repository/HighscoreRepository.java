@@ -5,69 +5,49 @@ import model.Highscore;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Comparator;
 
 public class HighscoreRepository {
 
-    private static final String CSV_FILE = "src/data/highscores.csv";
-    private final List<Highscore> highscores;
+    private final File file = new File("src/data/highscores.csv");
 
     public HighscoreRepository() {
-        this.highscores = new ArrayList<>();
-        loadFromCSV();
-    }
-
-    private void loadFromCSV() {
-        highscores.clear();
-        File file = new File(CSV_FILE);
-
         if (!file.exists()) {
-            return;
-        }
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            String line;
-            boolean firstLine = true;
-            while ((line = br.readLine()) != null) {
-                if (firstLine) {
-                    firstLine = false;
-                    continue;
+            try {
+                file.getParentFile().mkdirs();
+                try (PrintWriter pw = new PrintWriter(file)) {
+                    pw.println("Name,Score");
                 }
-                String[] fields = line.split(",", -1);
-                if (fields.length < 2) continue;
-
-                String name = fields[0];
-                int score;
-                try {
-                    score = Integer.parseInt(fields[1]);
-                }catch  (NumberFormatException e) {
-                    continue;
-                }
-                highscores.add(new Highscore(name, score));
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-    }
-    private void saveToCSV() {
-        File file = new File(CSV_FILE);
-        file.getParentFile().mkdirs();
-
-        try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
-            pw.println("name,score");
-            for (Highscore h : highscores) {
-                pw.printf("%s,%d%n", h.getName(), h.getScore());
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    public void addHighscore(Highscore h) {
-        highscores.add(h);
-        saveToCSV();
     }
     public List<Highscore> getHighscores() {
-        return highscores.stream()
-                .sorted(Comparator.comparingInt(Highscore::getScore).reversed())
-                .toList();
+        List<Highscore> highscores = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            br.readLine();
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.isBlank()) continue;
+
+                String[] parts = line.split(",");
+                String name = parts[0];
+                int score = Integer.parseInt(parts[1]);
+                highscores.add(new Highscore(name, score));
+            }
+        } catch (IOException | NumberFormatException e) {
+            e.printStackTrace();
+        }
+        return highscores;
+    }
+
+    public void addHighscore(Highscore h) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(file, true))) {
+            pw.println(h.getName() + "," + h.getScore());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
+

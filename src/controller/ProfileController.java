@@ -5,8 +5,6 @@ import repository.PlayerRepository;
 import view.ProfileView;
 
 import javax.swing.*;
-import java.io.*;
-
 
 public class ProfileController {
 
@@ -18,12 +16,11 @@ public class ProfileController {
         this.repo = repo;
         loadPlayers();
 
-        //Buttons
+        // Buttons
         view.getAddButton().addActionListener(e -> addPlayer());
         view.getEditButton().addActionListener(e -> editPlayer());
         view.getDeleteButton().addActionListener(e -> deletePlayer());
     }
-
 
     private void loadPlayers() {
         DefaultListModel<Player> model = view.getListModel();
@@ -35,58 +32,45 @@ public class ProfileController {
     }
 
     private void addPlayer() {
-        String name = JOptionPane.showInputDialog(
-                view,
-                "Spielername:"
-        );
+        String name = JOptionPane.showInputDialog(view, "Spielername:");
         if (name == null || name.isBlank()) return;
 
-        String scoreStr = JOptionPane.showInputDialog(
-                view,
-                "Highscore:"
-        );
+        String scoreStr = JOptionPane.showInputDialog(view, "Highscore:");
         int score;
         try {
             score = Integer.parseInt(scoreStr);
-        }  catch (NumberFormatException e) {
+        } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(view, "Ungültige Punktzahl!");
             return;
         }
+
         Player p = new Player(name, score);
-        repo.add(p);
+        repo.add(p); // Speichert automatisch in beiden CSV-Dateien
         loadPlayers();
     }
+
     private void editPlayer() {
         int idx = view.getPlayerList().getSelectedIndex();
         if (idx == -1) return;
 
         Player p = repo.getAll().get(idx);
 
-        String newName = JOptionPane.showInputDialog(
-                view,
-                " Neuer Spielername:",
-                p.getName()
-        );
+        String newName = JOptionPane.showInputDialog(view, "Neuer Spielername:", p.getName());
         if (newName == null || newName.isBlank()) return;
 
-        String scoreStr = JOptionPane.showInputDialog(
-                view,
-                " Neuer Highscore:",
-                p.getHighScore()
-        );
+        String scoreStr = JOptionPane.showInputDialog(view, "Neuer Highscore:", p.getHighScore());
         int newScore;
         try {
             newScore = Integer.parseInt(scoreStr);
-        }  catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(view,
-                    "Ungültige Punktzahl!");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(view, "Ungültige Punktzahl!");
             return;
         }
 
-        p.setHighScore(newScore);
         p.setName(newName);
+        p.setHighScore(newScore);
 
-        repo.saveAll();
+         // Speichert wieder beide CSV-Dateien
         loadPlayers();
     }
 
@@ -98,4 +82,5 @@ public class ProfileController {
         loadPlayers();
     }
 }
+
 

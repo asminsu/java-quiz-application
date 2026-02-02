@@ -1,43 +1,48 @@
 package controller;
 
+import main.MainMenu;
 import model.Highscore;
 import model.Question;
+import model.Player;
 import repository.HighscoreRepository;
 import repository.QuestionRepository;
+import repository.PlayerRepository;
 import view.GameView;
 
-import javax.swing.Timer;
 import java.util.List;
 import java.util.function.IntConsumer;
 
 public class GameController {
-
-    private static final int POINTS_PER_CORRECT_ANSWER = 10;
-    private static final int DELAY_BEFORE_NEXT_QUESTION_MS = 800;
-
     private final List<Question> questions;
+    private int index = 0;
+    private int score = 0;
+
     private final GameView view;
-    private final HighscoreRepository highscoreRepo;
+    private final HighscoreRepository highscoreRepo = new  HighscoreRepository();
     private final String playerName;
     private final IntConsumer scoreCallback;
-
-    private int currentQuestionIndex = 0;
-    private int score = 0;
+    private final JPanel rootPanel;
 
     public GameController(String theme, String playerName, IntConsumer scoreCallback) {
         this.playerName = playerName;
         this.scoreCallback = scoreCallback;
-        this.highscoreRepo = new HighscoreRepository();
+
+        //Alle Fragen zum gewählten Thema laden
+        this.questions = new QuestionRepository().getQuestionsByTopic(theme);
+
+        //GameView initialisieren
         this.view = new GameView();
+        //Eventhandler
+        view.setanswerHandler(this::handleAnswer);
 
-        QuestionRepository questionRepo = new QuestionRepository();
-        this.questions = questionRepo.getQuestionsByTopic(theme);
-
+        //Prüfen, ob Fragen existieren
         if (questions.isEmpty()) {
-            showNoQuestionsMessage(theme);
-        } else {
-            showCurrentQuestion();
+            view.showEndMessage(
+                    "Für das Thema \"" + theme + "\" sind keine Fragen vorhanden."
+            );
+            return;
         }
+        loadNextQuestion();
     }
 
     private void showNoQuestionsMessage(String theme) {
@@ -49,36 +54,67 @@ public class GameController {
         view.showQuestion(question.getQuestion(), question.getAnswers(), this::handleAnswer);
     }
 
-    private void handleAnswer(int selectedAnswerIndex) {
-        Question currentQuestion = questions.get(currentQuestionIndex);
-        boolean isCorrect = (selectedAnswerIndex == currentQuestion.getCorrectIndex());
-
-        if (isCorrect) {
-            score += POINTS_PER_CORRECT_ANSWER;
-            view.markCorrect(selectedAnswerIndex);
-        } else {
-            view.markWrong(selectedAnswerIndex);
-            view.markCorrect(currentQuestion.getCorrectIndex());
+    private void loadNextQuestion() {
+        if (index >= questions.size()) {
+            highscoreRepo.addHighscore(new Highscore(playerName, score));
+            view.showEndMessage("Spiel beendet!\n" + playerName + " hat " + score + " Punkte erreicht.");
+            scoreCallback.accept(score);
+            return;
         }
-
-        currentQuestionIndex++;
-
-        Timer delayTimer = new Timer(DELAY_BEFORE_NEXT_QUESTION_MS, e -> proceedToNextQuestionOrEnd());
-        delayTimer.setRepeats(false);
-        delayTimer.start();
+        Question q = questions.get(index);
+        view.showQuestion(q.getQuestion(), q.getAnswers(), choice -> handleAnswer(choice));
     }
+    private void handleAnswer(int selectedIndex) {
+        Question q = questions.get(index);
 
-    private void proceedToNextQuestionOrEnd() {
-        if (currentQuestionIndex < questions.size()) {
-            showCurrentQuestion();
+        if (selectedIndex == q.getCorrectIndex()) {
+            score += 10;
+            view.markCorrect(selectedIndex);
         } else {
-            endGame();
+            view.markWrong(selectedIndex);
+            view.markCorrect(q.getCorrectIndex());
         }
+        index++;
+
+        javax.swing.Timer t = new javax.swing.Timer(800, e -> loadNextQuestion());
+        t.setRepeats(false);
+        t.start();
     }
+}
 
     private void endGame() {
-        highscoreRepo.addHighscore(new Highscore(playerName, score));
-        view.showEndMessage("Spiel beendet!\n" + playerName + " hat " + score + " Punkte erreicht.");
+        playerRepo.updateHighScore(playerName, score);
         scoreCallback.accept(score);
+
+
+        JOptionPane.showMessageDialog(
+                rootPanel,
+                "Spiel beendet!\n" + playerName + " hat " + score + " Punkte erreicht."
+        );
+        rootPanel.removeAll();
+        MainMenu.showMainMenu(playerName);
+        rootPanel.revalidate();
+        rootPanel.repaint();
+    }
+
+    private void useFiftyFifty() {
+        if (fiftyFiftyUsed) return;
+
+        Question q = questions.get(index);
+        int correct = q.getCorrectIndex();
+
+        List<Integer> wrongIndices = new java.util.ArrayList<>();
+        for (int i = 0; i < q.getAnswers().length; i++) {
+            if (i != correct) {
+                wrongIndices.add(i);
+            }
+        }
+        java.util.Collections.shuffle(wrongIndices);
+
+        view.hideAnswer(wrongIndices.get(0).intValue());
+        view.hideAnswer(wrongIndices.get(1).intValue());
+
+        fiftyFiftyUsed = true;
+        view.getFiftyFiftyButton().setEnabled(false);
     }
 }
