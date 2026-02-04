@@ -9,11 +9,11 @@ public class ThemeView {
     private final JPanel mainPanel;
     private final JButton backButton;
 
-    JToggleButton timeToggle = new JToggleButton("⏱ Zeitlimit: AUS");
+    JToggleButton timeToggle = new JToggleButton("Hard Mode: ON");
 
     public ThemeView(String title, List<String> themen) {
 
-
+        // 🔹 WICHTIG: BoxLayout setzen
         mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.setBackground(Color.WHITE);
@@ -30,7 +30,7 @@ public class ThemeView {
         headerPanel.setBackground(Color.WHITE);
         headerPanel.add(backButton, BorderLayout.EAST);
 
-
+        // 🔹 Header volle Breite geben
         headerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
         mainPanel.add(headerPanel);
@@ -86,11 +86,11 @@ public class ThemeView {
 
         timeToggle.addActionListener(e -> {
             if (timeToggle.isSelected()) {
-                timeToggle.setText("⏱ Zeitlimit EIN");
+                timeToggle.setText("Hard Mode: ON");
                 timeToggle.setBackground(new Color(70, 120, 200));
                 timeToggle.setForeground(Color.WHITE);
             } else {
-                timeToggle.setText("⏱ Zeitlimit AUS");
+                timeToggle.setText("Hard Mode: OFF");
                 timeToggle.setBackground(new Color(230, 235, 245));
                 timeToggle.setForeground(new Color(70, 120, 200));
             }

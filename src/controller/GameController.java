@@ -1,9 +1,7 @@
 package controller;
 
 import main.MainMenu;
-import model.Highscore;
 import model.Question;
-import model.Player;
 import repository.HighscoreRepository;
 import repository.QuestionRepository;
 import repository.PlayerRepository;
@@ -47,6 +45,8 @@ public class GameController {
         questions.sort(Comparator.comparing(Question::getDifficulty));
 
         this.view = new GameView();
+
+        view.setTimeLimitEnabled(timeLimitEnabled);
 
         view.getFiftyFiftyButton().addActionListener(e -> useFiftyFifty());
 

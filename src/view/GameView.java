@@ -149,5 +149,10 @@ public class GameView {
     public void updateTimer(int seconds) {
         timerLabel.setText("⏱ Zeit: " + seconds + " s");
     }
+
+    public void setTimeLimitEnabled(boolean enabled) {
+        timerLabel.setVisible(enabled);
+        fiftyFiftyButton.setVisible(enabled);
+    }
 }
 
