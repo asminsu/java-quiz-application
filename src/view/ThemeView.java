@@ -4,13 +4,31 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
+/**
+ * Die ThemeView-Klasse erstellt die Benutzeroberfläche zur Auswahl des Spielthemas.
+ * Sie enthält:
+ * - Einen Header mit Zurück-Button
+ * - Titel und Untertitel
+ * - Buttons für die verschiedenen Themen
+ * - Einen Toggle-Button für den Hard Mode (Zeitlimit und 50:50 Joker)
+ */
 public class ThemeView {
 
+    /** Hauptpanel, das alle Komponenten enthält */
     private final JPanel mainPanel;
+
+    /** Zurück-Button für Navigation zurück zum Hauptmenü */
     private final JButton backButton;
 
+    /** Toggle-Button für Hard Mode / Zeitlimit */
     JToggleButton timeToggle = new JToggleButton("Hard Mode: ON");
 
+    /**
+     * Konstruktor für die ThemeView
+     *
+     * @param title  Titel des Fensters / Panels
+     * @param themen Liste der Themen, für die Buttons erstellt werden
+     */
     public ThemeView(String title, List<String> themen) {
 
         // 🔹 WICHTIG: BoxLayout setzen
@@ -42,9 +60,9 @@ public class ThemeView {
         titleLabel.setForeground(new Color(70, 120, 200));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainPanel.add(titleLabel);
-
         mainPanel.add(Box.createVerticalStrut(20));
 
+        // Untertitel
         JLabel subtitleLabel = new JLabel(
                 "<html><center>Welches Themengebiet<br>möchtest du spielen?</center></html>",
                 SwingConstants.CENTER);
@@ -52,7 +70,6 @@ public class ThemeView {
         subtitleLabel.setForeground(Color.BLACK);
         subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainPanel.add(subtitleLabel);
-
         mainPanel.add(Box.createVerticalStrut(40));
 
         // --- Themen-Buttons ---
@@ -71,6 +88,8 @@ public class ThemeView {
             mainPanel.add(button);
             mainPanel.add(Box.createVerticalStrut(25));
         }
+
+        // --- Hard Mode Toggle ---
         timeToggle.setAlignmentX(Component.CENTER_ALIGNMENT);
         timeToggle.setFont(new Font("SansSerif", Font.BOLD, 16));
         timeToggle.setFocusPainted(false);
@@ -83,7 +102,7 @@ public class ThemeView {
         mainPanel.add(Box.createVerticalStrut(30));
         mainPanel.add(timeToggle);
 
-
+        // Toggle-Button Logik
         timeToggle.addActionListener(_ -> {
             if (timeToggle.isSelected()) {
                 timeToggle.setText("Hard Mode: ON");
@@ -95,21 +114,36 @@ public class ThemeView {
                 timeToggle.setForeground(new Color(70, 120, 200));
             }
         });
-
     }
 
+    /**
+     * Gibt das Hauptpanel zurück, das alle GUI-Komponenten enthält
+     *
+     * @return mainPanel das JPanel der ThemeView
+     */
     public JPanel getMainPanel() {
         return mainPanel;
     }
 
+    /**
+     * Gibt den Zurück-Button zurück
+     *
+     * @return backButton JButton zum Zurückgehen
+     */
     public JButton getBackButton() {
         return backButton;
     }
 
+    /**
+     * Prüft, ob der Hard Mode aktiviert ist
+     *
+     * @return true, wenn der Toggle-Button aktiviert ist
+     */
     public boolean isTimeLimitEnabled() {
         return timeToggle.isSelected();
     }
 }
+
 
 
 
