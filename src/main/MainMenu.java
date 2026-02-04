@@ -12,29 +12,34 @@ import java.util.List;
 
 /**
  * MainMenu-Klasse der Quiz-App
+ * <p>
+ * Verantwortlichkeiten:
  * - Startet das Spiel
- * - Zeigt den Highscore-Button mit aktuellem Score
- * - Admin-Button für Admin-Dashboard
- * - Credits-Button
+ * - Zeigt das Hauptmenü mit Highscore-Button, Admin-Button und Credits-Button
+ * - Verwaltung des aktuellen Spielers
  */
 public class MainMenu {
-    // Repository für Spieler
+    // Repository für Spieler: enthält alle Player-Objekte
     private static final PlayerRepository playerRepo = new PlayerRepository();
 
-    // Repository für Highscores
+    // Repository für Highscores, benötigt PlayerRepository für Zugriff auf Spielerdaten
     private static final HighscoreRepository highscoreRepo = new HighscoreRepository(playerRepo);
 
-    // Farben
+    // Standardfarben für Buttons und Hintergrund
     private static final Color BACKGROUND_BLUE = new Color(70, 120, 200);
     private static final Color TEXT_WHITE = Color.WHITE;
 
-    // Aktueller Score und Spieler
+    // Aktueller Spielername, der gerade spielt
     private static String currentPlayerName;
 
-    // Buttons
+    // Referenzen zu GUI-Buttons, die von mehreren Methoden aus genutzt werden
     private static JButton highscoreButtonRef;
     private static JButton adminButtonRef;
 
+    /**
+     * Startpunkt der Anwendung.
+     * Ruft das Namenseingabefenster auf.
+     */
     static void main() {
         showNameInputWindow();
     }
@@ -42,13 +47,15 @@ public class MainMenu {
     // ----------------------------
     // Highscore Button
     // ----------------------------
-    /** Aktualisiert den Highscore-Button mit aktuellem Score */
+    /**
+     * Aktualisiert den Highscore-Button mit dem aktuellen Score des Spielers.
+     * Nutzt HTML für Formatierung und Emoji.
+     */
     public static void updateHighscoreButton() {
-        if (highscoreButtonRef == null) return;
-        String score = highscoreRepo.getUserHighscore(currentPlayerName);
+        if (highscoreButtonRef == null) return; // Button existiert noch nicht
+        String score = highscoreRepo.getUserHighscore(currentPlayerName); // aktuellen Highscore holen
 
-
-        // Button-Text setzen
+        // Button-Text setzen mit HTML-Formatierung
         highscoreButtonRef.setText(
                 "<html><center>" +
                         "<span style='color:#4678C8; font-size:28px;'>🏆</span> " +
@@ -58,17 +65,20 @@ public class MainMenu {
     }
 
     /**
-     * Setzt den letzten erreichten Score
-     * - Aktualisiert automatisch den Highscore des Spielers, falls er höher ist
+     * Setzt den zuletzt erreichten Score des Spielers.
+     * Wenn der Score höher als der bestehende Highscore ist, wird dieser aktualisiert.
      */
     public static void setLastScore(int score) {
         if (currentPlayerName != null) {
-            highscoreRepo.updateOrAddHighscore(currentPlayerName, score);
-            updateHighscoreButton();
+            highscoreRepo.updateOrAddHighscore(currentPlayerName, score); // Score speichern
+            updateHighscoreButton(); // GUI aktualisieren
         }
     }
 
-    /** Erstellt einen Button mit Farbanpassung */
+    /**
+     * Erstellt einen Standard-Button mit Farben, Font und Padding.
+     * Wird für den "Spiel starten"-Button genutzt.
+     */
     static JButton createColoredButton() {
         JButton btn = new JButton("▶️ Spiel starten");
         btn.setBackground(BACKGROUND_BLUE);
@@ -80,21 +90,25 @@ public class MainMenu {
     }
 
     // ----------------------------
-    // Startfenster für Namenseingabe
+    // Namenseingabe-Fenster
     // ----------------------------
+    /**
+     * Zeigt ein JFrame, in dem der Spieler seinen Namen eingibt.
+     * Erstellt neue Spieler automatisch, falls noch nicht vorhanden.
+     */
     public static void showNameInputWindow() {
-        JFrame nameFrame = new JFrame("Quiz-App - Willkommen");
-        nameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        nameFrame.setSize(450, 700);
-        nameFrame.setLocationRelativeTo(null);
+        JFrame nameFrame = new JFrame("Quiz-App - Willkommen"); // Fenster erstellen
+        nameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Programm bei schließen beenden
+        nameFrame.setSize(450, 700); // Fenstergröße
+        nameFrame.setLocationRelativeTo(null); // Fenster zentrieren
 
-        // Hintergrundpanel
+        // Hauptpanel mit Hintergrundfarbe
         JPanel bg = new JPanel();
         bg.setBackground(BACKGROUND_BLUE);
         bg.setLayout(new BoxLayout(bg, BoxLayout.Y_AXIS));
         nameFrame.add(bg);
 
-        bg.add(Box.createVerticalStrut(120));
+        bg.add(Box.createVerticalStrut(120)); // Abstand nach oben
 
         // Titel
         JLabel title = new JLabel("<html><center>Willkommen<br>zur Quiz-App!</center></html>", SwingConstants.CENTER);
@@ -105,7 +119,7 @@ public class MainMenu {
 
         bg.add(Box.createVerticalStrut(60));
 
-        // Namenseingabe
+        // Textfeld für Namenseingabe
         JTextField nameField = new JTextField();
         nameField.setFont(new Font("SansSerif", Font.PLAIN, 18));
         nameField.setMaximumSize(new Dimension(250, 35));
@@ -129,6 +143,7 @@ public class MainMenu {
         bg.add(okButton);
         bg.add(Box.createVerticalGlue());
 
+        // Aktion beim Klick auf Start
         okButton.addActionListener(_ -> {
             String name = nameField.getText().trim();
             if (name.isEmpty()) {
@@ -136,22 +151,26 @@ public class MainMenu {
             } else {
                 currentPlayerName = name;
 
-                // Spieler ggf. automatisch anlegen
+                // Spieler anlegen, falls noch nicht vorhanden
                 if (playerRepo.findByName(name) == null) {
                     playerRepo.add(new Player(name, 0));
                 }
 
-                nameFrame.dispose();
-                showMainMenu(name);
+                nameFrame.dispose(); // Namenseingabefenster schließen
+                showMainMenu(name); // Hauptmenü öffnen
             }
         });
 
-        nameFrame.setVisible(true);
+        nameFrame.setVisible(true); // Fenster anzeigen
     }
 
     // ----------------------------
-    // Hauptmenü
+    // Hauptmenü-Fenster
     // ----------------------------
+    /**
+     * Zeigt das Hauptmenü nach Namenseingabe.
+     * Enthält Admin-Button, Spiel starten, Highscore und Credits.
+     */
     public static void showMainMenu(String name) {
         JFrame frame = new JFrame("Quiz-App");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -164,14 +183,14 @@ public class MainMenu {
         frame.add(rootPanel);
 
         // ----------------------------
-        // Admin Button
+        // Admin Button (oben links)
         // ----------------------------
         JLayeredPane layeredPane = new JLayeredPane();
         layeredPane.setPreferredSize(new Dimension(400, 600));
         rootPanel.setBounds(0, 0, 400, 600);
         layeredPane.add(rootPanel, JLayeredPane.DEFAULT_LAYER);
 
-        adminButtonRef = new JButton("🛡️");
+        adminButtonRef = new JButton("🛡️"); // Emoji für Admin
         adminButtonRef.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 22));
         adminButtonRef.setBounds(5, 5, 30, 30);
         adminButtonRef.setBorderPainted(false);
@@ -179,7 +198,7 @@ public class MainMenu {
         adminButtonRef.setContentAreaFilled(false);
         adminButtonRef.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        // Admin Login
+        // Admin Login ActionListener
         adminButtonRef.addActionListener(_ -> {
             JPanel panel = new JPanel();
             panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -209,11 +228,12 @@ public class MainMenu {
             ));
             panel.add(passwordField);
 
+            // Passwortabfrage
             int result = JOptionPane.showConfirmDialog(frame, panel, "Admin", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
             if (result == JOptionPane.OK_OPTION) {
                 String password = new String(passwordField.getPassword());
                 if (password.equals("admin123")) {
-                    new AdminDashboardController(frame, layeredPane);
+                    new AdminDashboardController(frame, layeredPane); // Admin Dashboard öffnen
                 } else {
                     JOptionPane.showMessageDialog(frame, "Zugriff nicht erlaubt", "Fehler", JOptionPane.WARNING_MESSAGE);
                 }
@@ -234,12 +254,12 @@ public class MainMenu {
         welcomePanel.setBackground(Color.WHITE);
         welcomePanel.add(Box.createVerticalStrut(20));
 
-        JLabel icon = new JLabel("\uD83D\uDC64", SwingConstants.CENTER);
+        JLabel icon = new JLabel("\uD83D\uDC64", SwingConstants.CENTER); // Emoji Icon
         icon.setFont(new Font("SansSerif", Font.PLAIN, 48));
         icon.setForeground(BACKGROUND_BLUE);
         icon.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel helloLabel = new JLabel("Hallo, " + name + "!", SwingConstants.CENTER);
+        JLabel helloLabel = new JLabel("Hallo, " + name + "!", SwingConstants.CENTER); // Spielername
         helloLabel.setFont(new Font("SansSerif", Font.BOLD, 35));
         helloLabel.setForeground(BACKGROUND_BLUE);
         helloLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -276,7 +296,7 @@ public class MainMenu {
 
         startButton.addActionListener(_ -> {
             rootPanel.removeAll();
-            new ThemeController(name, rootPanel);
+            new ThemeController(name, rootPanel); // Themenauswahl starten
             rootPanel.revalidate();
             rootPanel.repaint();
         });
@@ -288,7 +308,7 @@ public class MainMenu {
         // Highscore Button
         // ----------------------------
         highscoreButtonRef = new JButton();
-        updateHighscoreButton();
+        updateHighscoreButton(); // Text setzen
         highscoreButtonRef.setBackground(new Color(240, 240, 240));
         highscoreButtonRef.setForeground(Color.BLACK);
         highscoreButtonRef.setFont(new Font("SansSerif", Font.BOLD, 18));
@@ -324,7 +344,7 @@ public class MainMenu {
         // Credits Panel
         // ----------------------------
         CreditsView creditsView = new CreditsView();
-        new CreditsController(creditsView, frame);
+        new CreditsController(creditsView, frame); // Credits Controller initialisieren
 
         JPanel bottomPanel = new JPanel();
         bottomPanel.setBackground(Color.WHITE);
@@ -335,7 +355,7 @@ public class MainMenu {
         bottomPanel.add(Box.createVerticalStrut(50));
         rootPanel.add(bottomPanel);
 
-        frame.setVisible(true);
+        frame.setVisible(true); // Hauptmenü-Fenster anzeigen
     }
 
     // ----------------------------
@@ -349,7 +369,7 @@ public class MainMenu {
         if (adminButtonRef != null) adminButtonRef.setVisible(true);
     }
 
-
+    // Getter / Setter für den aktuellen Spieler
     public static String getCurrentPlayerName() {
         return currentPlayerName;
     }
@@ -359,6 +379,7 @@ public class MainMenu {
     }
 
 }
+
 
 
 

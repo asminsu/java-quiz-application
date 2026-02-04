@@ -7,15 +7,32 @@ import view.AdminView;
 import javax.swing.*;
 import java.util.List;
 
+/**
+ * Controller-Klasse für die Admin-Ansicht.
+ * Verwaltet das Laden, Hinzufügen, Bearbeiten und Löschen von Fragen.
+ * <p>
+ * Arbeitet eng mit {@link AdminView} und {@link QuestionRepository} zusammen.
+ * </p>
+ */
 public class AdminController {
+
+    /** Referenz auf die AdminView */
     private final AdminView view;
+
+    /** Referenz auf das QuestionRepository für CRUD-Operationen */
     private final QuestionRepository repo;
 
+    /**
+     * Konstruktor. Initialisiert den Controller und registriert die Listener.
+     *
+     * @param view AdminView, die gesteuert werden soll
+     * @param repo QuestionRepository, das die Fragen verwaltet
+     */
     public AdminController(AdminView view, QuestionRepository repo) {
         this.view = view;
         this.repo = repo;
 
-        // 🔹 Listener sauber auslagern
+        // Listener für Dropdown und Buttons registrieren
         view.getThemaDropdown().addActionListener(_ -> loadQuestions());
         view.getAddButton().addActionListener(_ -> handleAdd());
         view.getEditButton().addActionListener(_ -> handleEdit());
@@ -24,7 +41,9 @@ public class AdminController {
         loadQuestions(); // Initiales Laden der Fragen
     }
 
-    // 🔹 1️⃣ Fragen laden
+    /**
+     * Lädt alle Fragen für das aktuell ausgewählte Thema und zeigt sie in der Liste an.
+     */
     private void loadQuestions() {
         DefaultListModel<String> listModel = view.getListModel();
         listModel.clear();
@@ -34,14 +53,18 @@ public class AdminController {
 
         List<Question> questions = repo.getQuestionsByTopic(topic);
 
-        // Anzeige formatieren: Nummer + Frage + Schwierigkeit
+        // Formatierte Anzeige: Nummer + Frage + Schwierigkeit
         for (int i = 0; i < questions.size(); i++) {
             Question q = questions.get(i);
             listModel.addElement((i + 1) + ". " + q.getQuestion() + " [" + q.getDifficulty() + "]");
         }
     }
 
-    // 🔹 2️⃣ Add neue Frage
+    /**
+     * Öffnet einen Dialog, um eine neue Frage hinzuzufügen.
+     * Führt einfache Validierung durch (alle Felder müssen ausgefüllt sein).
+     * Fügt die neue Frage anschließend dem Repository hinzu.
+     */
     private void handleAdd() {
         JTextField questionField = new JTextField();
         JTextField a1 = new JTextField();
@@ -77,7 +100,7 @@ public class AdminController {
         );
 
         if (result == JOptionPane.OK_OPTION) {
-            // 🔹 Validation: leere Felder verhindern
+            // Validierung: alle Felder müssen ausgefüllt sein
             if (questionField.getText().isBlank() || a1.getText().isBlank() || a2.getText().isBlank()
                     || a3.getText().isBlank() || a4.getText().isBlank()) {
                 JOptionPane.showMessageDialog(view.getFrame(), "Alle Felder müssen ausgefüllt sein!");
@@ -91,15 +114,19 @@ public class AdminController {
                     (String) view.getThemaDropdown().getSelectedItem(),
                     (Question.Difficulty) difficultyBox.getSelectedItem()
             );
+
             repo.addQuestion(q);
             loadQuestions();
         }
     }
 
-    // 🔹 3️⃣ Edit ausgewählte Frage
+    /**
+     * Öffnet einen Dialog zum Bearbeiten der aktuell ausgewählten Frage.
+     * Aktualisiert die Frage direkt im Repository nach Validierung.
+     */
     private void handleEdit() {
         int idx = view.getQuestionList().getSelectedIndex();
-        if (idx == -1) { // Validation: Frage muss ausgewählt sein
+        if (idx == -1) {
             JOptionPane.showMessageDialog(view.getFrame(), "Bitte erst eine Frage auswählen!");
             return;
         }
@@ -108,7 +135,6 @@ public class AdminController {
         assert topic != null;
         Question original = repo.getQuestionsByTopic(topic).get(idx);
 
-        // Dialog für Edit (fast identisch wie Add)
         JTextField questionField = new JTextField(original.getQuestion());
         JTextField a1 = new JTextField(original.getAnswers()[0]);
         JTextField a2 = new JTextField(original.getAnswers()[1]);
@@ -146,28 +172,28 @@ public class AdminController {
         );
 
         if (result == JOptionPane.OK_OPTION) {
-            // 🔹 Validation: leere Felder verhindern
             if (questionField.getText().isBlank() || a1.getText().isBlank() || a2.getText().isBlank()
                     || a3.getText().isBlank() || a4.getText().isBlank()) {
                 JOptionPane.showMessageDialog(view.getFrame(), "Alle Felder müssen ausgefüllt sein!");
                 return;
             }
 
-            // 🔹 Original direkt editieren
             original.setQuestion(questionField.getText());
             original.setAnswers(new String[]{a1.getText(), a2.getText(), a3.getText(), a4.getText()});
             original.setCorrectIndex(correctBox.getSelectedIndex());
             original.setDifficulty((Question.Difficulty) difficultyBox.getSelectedItem());
 
-            repo.updateQuestion(original, original); // Update in Repo
+            repo.updateQuestion(original, original);
             loadQuestions();
         }
     }
 
-    // 🔹 4️⃣ Delete ausgewählte Frage
+    /**
+     * Löscht die aktuell ausgewählte Frage nach Bestätigung durch den Benutzer.
+     */
     private void handleDelete() {
         int idx = view.getQuestionList().getSelectedIndex();
-        if (idx == -1) { // Validation: Frage muss ausgewählt sein
+        if (idx == -1) {
             JOptionPane.showMessageDialog(view.getFrame(), "Bitte erst eine Frage auswählen!");
             return;
         }
@@ -186,3 +212,4 @@ public class AdminController {
         }
     }
 }
+

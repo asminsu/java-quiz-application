@@ -7,24 +7,36 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Repository zur Verwaltung von Quizfragen.
+ * Lädt Fragen aus einer CSV-Datei und ermöglicht das Hinzufügen, Aktualisieren und Entfernen von Fragen.
+ */
 public class QuestionRepository {
 
+    /** Pfad zur CSV-Datei mit den Fragen */
     private static final String CSV_FILE = "src/data/questions.csv";
 
+    /** Interne Liste aller Fragen */
     private final List<Question> allQuestions;
 
+    /**
+     * Konstruktor
+     * Lädt beim Erstellen alle Fragen aus der CSV-Datei.
+     */
     public QuestionRepository() {
         allQuestions = new ArrayList<>();
         loadFromCSV();
     }
 
-    // --- CSV laden ---
+    /**
+     * Lädt alle Fragen aus der CSV-Datei.
+     * Überspringt die Header-Zeile und ignoriert fehlerhafte Einträge.
+     */
     private void loadFromCSV() {
         allQuestions.clear();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(CSV_FILE))) {
-            // Header-Zeile überspringen
-            reader.readLine();
+            reader.readLine(); // Header-Zeile überspringen
 
             String line;
             while ((line = reader.readLine()) != null) {
@@ -36,15 +48,17 @@ public class QuestionRepository {
                 String[] answers = new String[]{parts[3].trim(), parts[4].trim(), parts[5].trim(), parts[6].trim()};
 
                 try {
-                    // CSV verwendet 1-basierte Indizes (1-4), intern 0-basiert (0-3)
+                    // CSV verwendet 1-basierte Indizes, intern 0-basiert
                     int correctIndex = Integer.parseInt(parts[7].trim()) - 1;
-                    // Standard-Difficulty ist MEDIUM, wenn nicht in CSV vorhanden
+
+                    // Standard-Difficulty MEDIUM, falls nicht angegeben
                     Question.Difficulty difficulty = Question.Difficulty.MEDIUM;
                     if (parts.length > 8 && !parts[8].trim().isEmpty()) {
                         try {
                             difficulty = Question.Difficulty.valueOf(parts[8].trim().toUpperCase());
                         } catch (IllegalArgumentException ignored) {}
                     }
+
                     allQuestions.add(new Question(questionText, answers, correctIndex, topic, difficulty));
                 } catch (NumberFormatException e) {
                     System.err.println("Fehler beim Parsen der Zeile: " + line);
@@ -57,7 +71,13 @@ public class QuestionRepository {
             System.err.println("Fehler beim Lesen der CSV-Datei: " + e.getMessage());
         }
     }
-    //gibt alle Fragen für ein bestimmtes Thema zurück
+
+    /**
+     * Gibt alle Fragen für ein bestimmtes Thema zurück.
+     *
+     * @param topic Themenname
+     * @return Liste von Fragen für das Thema
+     */
     public List<Question> getQuestionsByTopic(String topic) {
         String normalizedTopic = topic.trim().toLowerCase();
 
@@ -66,13 +86,22 @@ public class QuestionRepository {
                 .collect(Collectors.toList());
     }
 
-    //Neue Frage hinzufügen
+    /**
+     * Fügt eine neue Frage hinzu und speichert sie in der CSV-Datei.
+     *
+     * @param q Frage-Objekt
+     */
     public void addQuestion(Question q) {
         allQuestions.add(q);
         saveToCSV();
     }
 
-    //Frage bearbeiten
+    /**
+     * Aktualisiert eine bestehende Frage.
+     *
+     * @param original Original-Frage
+     * @param updated  Neue Version der Frage
+     */
     public void updateQuestion(Question original, Question updated) {
         int index = allQuestions.indexOf(original);
         if (index != -1) {
@@ -81,7 +110,12 @@ public class QuestionRepository {
         }
     }
 
-    //Frage löschen anhand Thema + Index
+    /**
+     * Entfernt eine Frage anhand des Themas und Indexes.
+     *
+     * @param topic Thema der Frage
+     * @param idx   Index innerhalb des Themas
+     */
     public void removeQuestion(String topic, int idx) {
         List<Question> filtered = getQuestionsByTopic(topic);
         if (idx < 0 || idx >= filtered.size()) return;
@@ -90,10 +124,12 @@ public class QuestionRepository {
         saveToCSV();
     }
 
-    //Änderung in Csv speichern
+    /**
+     * Speichert alle Fragen in der CSV-Datei.
+     * Header-Zeile wird automatisch erzeugt.
+     */
     private void saveToCSV() {
         try (PrintWriter pw = new PrintWriter(new FileWriter(CSV_FILE))) {
-            // Header
             pw.println("id;topic;question;answerA;answerB;answerC;answerD;correctAnswer;difficulty");
             int id = 1;
             for (Question q : allQuestions) {
@@ -106,7 +142,7 @@ public class QuestionRepository {
                         q.getAnswers()[2],
                         q.getAnswers()[3],
                         q.getCorrectIndex() + 1, // CSV 1-basiert
-                        q.getDifficulty().name() // 🔹 Difficulty speichern
+                        q.getDifficulty().name()
                 );
             }
         } catch (IOException e) {
@@ -114,4 +150,5 @@ public class QuestionRepository {
         }
     }
 }
+
 

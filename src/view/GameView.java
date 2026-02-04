@@ -5,16 +5,38 @@ import java.awt.*;
 import java.util.List;
 import java.util.function.IntConsumer;
 
+/**
+ * GUI-Komponente für das Spiel-Interface.
+ *
+ * Stellt die aktuelle Frage, Antwortbuttons, Timer und 50:50-Joker bereit.
+ */
 public class GameView {
 
+    /** Hauptpanel, das alle Komponenten enthält */
     private final JPanel mainPanel;
-    private final JPanel answerPanel;  // Panel für Antwortbuttons
+
+    /** Panel für die Antwortbuttons */
+    private final JPanel answerPanel;
+
+    /** Label für die aktuelle Frage */
     private final JLabel questionLabel;
+
+    /** Array der Antwortbuttons */
     private JButton[] answerButtons;
+
+    /** Label für den Timer */
     private final JLabel timerLabel;
+
+    /** Button für den 50:50-Joker */
     private final JButton fiftyFiftyButton;
+
+    /** Callback, wenn zurück zu den Themen gewechselt wird */
     private Runnable onBackToThemes;
 
+    /**
+     * Konstruktor
+     * Initialisiert die GUI-Elemente: Frage, Timer, 50:50-Joker und Antwortbuttons.
+     */
     public GameView() {
         mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
@@ -73,24 +95,41 @@ public class GameView {
     }
 
     // ---------------- PUBLIC API ----------------
+
+    /**
+     * Gibt das Hauptpanel zurück.
+     * @return JPanel mit allen Spiel-Komponenten
+     */
     public JPanel getMainPanel() {
         return mainPanel;
     }
 
+    /**
+     * Setzt den Callback, der ausgeführt wird, wenn der Spieler zurück zu den Themen wechselt.
+     * @param r Runnable, das beim Zurück-Button ausgeführt wird
+     */
     public void setOnBackToThemes(Runnable r) {
         this.onBackToThemes = r;
     }
 
+    /**
+     * Gibt den 50:50-Joker-Button zurück.
+     * @return JButton für den 50:50-Joker
+     */
     public JButton getFiftyFiftyButton() {
         return fiftyFiftyButton;
     }
 
+    /**
+     * Zeigt eine Frage mit den gegebenen Antworten an.
+     * @param question Text der Frage
+     * @param answers Liste der Antwortmöglichkeiten
+     * @param answerHandler Callback, das den Index der gewählten Antwort erhält
+     */
     public void showQuestion(String question, List<String> answers, IntConsumer answerHandler) {
         questionLabel.setText("<html><center>" + question + "</center></html>");
 
-        // alte Antwortbuttons entfernen
         answerPanel.removeAll();
-
         answerButtons = new JButton[answers.size()];
         Color BUTTON_COLOR = new Color(240, 240, 240);
 
@@ -114,16 +153,28 @@ public class GameView {
         answerPanel.repaint();
     }
 
+    /**
+     * Markiert eine Antwort als korrekt.
+     * @param index Index der richtigen Antwort
+     */
     public void markCorrect(int index) {
         answerButtons[index].setBackground(Color.GREEN);
         disableAllAnswers();
     }
 
+    /**
+     * Markiert eine Antwort als falsch.
+     * @param index Index der falschen Antwort
+     */
     public void markWrong(int index) {
         answerButtons[index].setBackground(Color.RED);
         disableAllAnswers();
     }
 
+    /**
+     * Versteckt eine Antwort und deaktiviert den Button.
+     * @param index Index des Antwortbuttons
+     */
     public void hideAnswer(int index) {
         if (answerButtons == null) return;
         if (index < 0 || index >= answerButtons.length) return;
@@ -131,18 +182,28 @@ public class GameView {
         answerButtons[index].setEnabled(false);
     }
 
+    /** Deaktiviert alle Antwortbuttons */
     public void disableAllAnswers() {
         if (answerButtons == null) return;
         for (JButton b : answerButtons) b.setEnabled(false);
     }
 
+    /**
+     * Aktualisiert den Timer.
+     * @param seconds verbleibende Sekunden
+     */
     public void updateTimer(int seconds) {
         timerLabel.setText("⏱ Zeit: " + seconds + " s");
     }
 
+    /**
+     * Aktiviert oder deaktiviert die Anzeige von Timer und 50:50-Joker.
+     * @param enabled true = sichtbar, false = versteckt
+     */
     public void setTimeLimitEnabled(boolean enabled) {
         timerLabel.setVisible(enabled);
         fiftyFiftyButton.setVisible(enabled);
     }
 }
+
 

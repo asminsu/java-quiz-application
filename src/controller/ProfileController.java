@@ -7,22 +7,35 @@ import view.ProfileView;
 
 import javax.swing.*;
 
+/**
+ * Controller für das Spielerprofil-Panel.
+ * Verantwortlich für das Laden, Hinzufügen, Bearbeiten und Löschen von Spielern.
+ */
 public class ProfileController {
 
     private final ProfileView view;
     private final PlayerRepository repo;
 
+    /**
+     * Konstruktor. Initialisiert die View und lädt die Spieler.
+     *
+     * @param view ProfileView-Panel
+     * @param repo PlayerRepository zum Laden/Speichern der Spieler
+     */
     public ProfileController(ProfileView view, PlayerRepository repo) {
         this.view = view;
         this.repo = repo;
         loadPlayers();
 
-        // Buttons
+        // Buttons mit Aktionen verbinden
         view.getAddButton().addActionListener(_ -> addPlayer());
         view.getEditButton().addActionListener(_ -> editPlayer());
         view.getDeleteButton().addActionListener(_ -> deletePlayer());
     }
 
+    /**
+     * Lädt alle Spieler aus dem Repository in die ListView.
+     */
     private void loadPlayers() {
         DefaultListModel<Player> model = view.getListModel();
         model.clear();
@@ -32,6 +45,10 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Fügt einen neuen Spieler hinzu.
+     * Name und Highscore werden per InputDialog abgefragt.
+     */
     private void addPlayer() {
         String name = JOptionPane.showInputDialog(view, "Spielername:");
         if (name == null || name.isBlank()) return;
@@ -46,17 +63,21 @@ public class ProfileController {
         }
 
         Player p = new Player(name, score);
-        repo.add(p); // Speichert automatisch in beiden CSV-Dateien
+        repo.add(p); // Speichert automatisch in CSV
         loadPlayers();
     }
 
+    /**
+     * Bearbeitet den ausgewählten Spieler.
+     * Name und Highscore können geändert werden.
+     */
     private void editPlayer() {
         int idx = view.getPlayerList().getSelectedIndex();
         if (idx == -1) return;
 
         Player p = repo.getAll().get(idx);
 
-        String oldName = p.getName();  // merken
+        String oldName = p.getName();
         String newName = JOptionPane.showInputDialog(view, "Neuer Spielername:", oldName);
         if (newName == null || newName.isBlank()) return;
 
@@ -69,22 +90,24 @@ public class ProfileController {
             return;
         }
 
-        // Spieler updaten
+        // Spieler aktualisieren
         p.setName(newName);
         p.setHighScore(newScore);
         repo.update();
 
-        // MainMenu aktualisieren
+        // MainMenu Buttons ggf. aktualisieren
         if (MainMenu.getCurrentPlayerName().equals(oldName)) {
-            MainMenu.setCurrentPlayerName(newName); // Name aktualisieren
-            MainMenu.setLastScore(newScore);        // Highscore aktualisieren
-            MainMenu.updateHighscoreButton();       // Button aktualisieren
+            MainMenu.setCurrentPlayerName(newName);
+            MainMenu.setLastScore(newScore);
+            MainMenu.updateHighscoreButton();
         }
 
         loadPlayers();
     }
 
-
+    /**
+     * Löscht den ausgewählten Spieler.
+     */
     private void deletePlayer() {
         int idx = view.getPlayerList().getSelectedIndex();
         if (idx == -1) return;
@@ -93,5 +116,6 @@ public class ProfileController {
         loadPlayers();
     }
 }
+
 
 

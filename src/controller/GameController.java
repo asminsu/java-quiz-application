@@ -12,6 +12,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.IntConsumer;
 
+/**
+ * Controller für das Spiel-Panel.
+ * Lädt Fragen eines Themas, verwaltet die Spiel-Logik, Punkte, Timer und Joker (50/50).
+ */
 public class GameController {
 
     private final List<Question> questions;
@@ -19,7 +23,6 @@ public class GameController {
     private int score = 0;
 
     private boolean fiftyFiftyUsed = false;
-
     private final boolean timeLimitEnabled;
     private Timer questionTimer;
     private int remainingSeconds;
@@ -27,11 +30,19 @@ public class GameController {
     private final GameView view;
     private final PlayerRepository playerRepo = new PlayerRepository();
 
-
     private final String playerName;
     private final IntConsumer scoreCallback;
     private final JPanel rootPanel;
 
+    /**
+     * Konstruktor. Initialisiert das Spiel, lädt Fragen und zeigt das erste Frage-Panel.
+     *
+     * @param theme Das Thema für die Fragen
+     * @param playerName Name des Spielers
+     * @param rootPanel Panel, in dem das Spiel angezeigt wird
+     * @param scoreCallback Callback, um die Punktzahl zu übergeben
+     * @param timeLimitEnabled Ob ein Zeitlimit aktiviert werden soll
+     */
     public GameController(String theme, String playerName, JPanel rootPanel, IntConsumer scoreCallback, boolean timeLimitEnabled) {
         this.playerName = playerName;
         this.scoreCallback = scoreCallback;
@@ -43,11 +54,11 @@ public class GameController {
         questions.sort(Comparator.comparing(Question::getDifficulty));
 
         this.view = new GameView();
-
         view.setTimeLimitEnabled(timeLimitEnabled);
 
         view.getFiftyFiftyButton().addActionListener(_ -> useFiftyFifty());
 
+        // Zurück zum Themen-Panel
         view.setOnBackToThemes(() -> {
             rootPanel.removeAll();
             new ThemeController(playerName, rootPanel);
@@ -72,6 +83,9 @@ public class GameController {
         loadNextQuestion();
     }
 
+    /**
+     * Lädt die nächste Frage oder beendet das Spiel, wenn keine Fragen mehr vorhanden sind.
+     */
     private void loadNextQuestion() {
         if (index >= questions.size()) {
             endGame();
@@ -87,6 +101,9 @@ public class GameController {
         }
     }
 
+    /**
+     * Startet den 30-Sekunden-Timer für die aktuelle Frage.
+     */
     private void startTimer() {
         remainingSeconds = 30;
         view.updateTimer(remainingSeconds);
@@ -103,18 +120,27 @@ public class GameController {
         questionTimer.start();
     }
 
+    /**
+     * Wird aufgerufen, wenn die Zeit abläuft.
+     * Deaktiviert Antworten und beendet das Spiel.
+     */
     private void timeRanOut() {
         view.disableAllAnswers();
 
         JOptionPane.showMessageDialog(
                 rootPanel,
-                "⏰ Zeit abgelaufen!\\nSpiel beendet."
+                "⏰ Zeit abgelaufen!\nSpiel beendet."
         );
         endGame();
     }
 
+    /**
+     * Prüft die Antwort des Spielers und aktualisiert Punkte, Anzeige und Timer.
+     *
+     * @param selectedIndex Index der vom Spieler ausgewählten Antwort
+     */
     private void handleAnswer(int selectedIndex) {
-        if (questionTimer  != null) {
+        if (questionTimer != null) {
             questionTimer.stop();
         }
         Question q = questions.get(index);
@@ -140,21 +166,27 @@ public class GameController {
         }
     }
 
+    /**
+     * Beendet das Spiel, aktualisiert Highscore und ruft MainMenu wieder auf.
+     */
     private void endGame() {
         playerRepo.updateHighScore(playerName, score);
         scoreCallback.accept(score);
-
 
         JOptionPane.showMessageDialog(
                 rootPanel,
                 "Spiel beendet!\n" + playerName + " hat " + score + " Punkte erreicht."
         );
+
         rootPanel.removeAll();
         MainMenu.showMainMenu(playerName);
         rootPanel.revalidate();
         rootPanel.repaint();
     }
 
+    /**
+     * Aktiviert den 50/50-Joker und blendet zwei falsche Antworten aus.
+     */
     private void useFiftyFifty() {
         if (fiftyFiftyUsed) return;
 
@@ -175,8 +207,8 @@ public class GameController {
         fiftyFiftyUsed = true;
         view.getFiftyFiftyButton().setEnabled(false);
     }
-
 }
+
 
 
 
