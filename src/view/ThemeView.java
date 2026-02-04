@@ -13,7 +13,7 @@ public class ThemeView {
 
     public ThemeView(String title, List<String> themen) {
 
-        // 🔹 WICHTIG: BoxLayout setzen
+
         mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.setBackground(Color.WHITE);
@@ -30,7 +30,7 @@ public class ThemeView {
         headerPanel.setBackground(Color.WHITE);
         headerPanel.add(backButton, BorderLayout.EAST);
 
-        // 🔹 Header volle Breite geben
+
         headerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
         mainPanel.add(headerPanel);
