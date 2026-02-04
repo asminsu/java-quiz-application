@@ -56,7 +56,8 @@ public class ProfileController {
 
         Player p = repo.getAll().get(idx);
 
-        String newName = JOptionPane.showInputDialog(view, "Neuer Spielername:", p.getName());
+        String oldName = p.getName();  // merken
+        String newName = JOptionPane.showInputDialog(view, "Neuer Spielername:", oldName);
         if (newName == null || newName.isBlank()) return;
 
         String scoreStr = JOptionPane.showInputDialog(view, "Neuer Highscore:", p.getHighScore());
@@ -68,13 +69,21 @@ public class ProfileController {
             return;
         }
 
+        // Spieler updaten
         p.setName(newName);
         p.setHighScore(newScore);
         repo.update(p);
-        MainMenu.setLastScore(newScore);
-        MainMenu.updateHighscoreButton();
+
+        // MainMenu aktualisieren
+        if (MainMenu.getCurrentPlayerName().equals(oldName)) {
+            MainMenu.setCurrentPlayerName(newName); // Name aktualisieren
+            MainMenu.setLastScore(newScore);        // Highscore aktualisieren
+            MainMenu.updateHighscoreButton();       // Button aktualisieren
+        }
+
         loadPlayers();
     }
+
 
     private void deletePlayer() {
         int idx = view.getPlayerList().getSelectedIndex();

@@ -349,6 +349,16 @@ public class MainMenu {
     public static void showAdminButton() {
         if (adminButtonRef != null) adminButtonRef.setVisible(true);
     }
+
+
+    public static String getCurrentPlayerName() {
+        return currentPlayerName;
+    }
+
+    public static void setCurrentPlayerName(String name) {
+        currentPlayerName = name;
+    }
+
 }
 
 
