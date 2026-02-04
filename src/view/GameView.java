@@ -9,11 +9,10 @@ public class GameView {
 
     private final JPanel mainPanel;
     private final JPanel answerPanel;  // Panel für Antwortbuttons
-    private JLabel questionLabel;
+    private final JLabel questionLabel;
     private JButton[] answerButtons;
-    private JLabel timerLabel;
-    private JButton fiftyFiftyButton;
-    private JButton backButton;
+    private final JLabel timerLabel;
+    private final JButton fiftyFiftyButton;
     private Runnable onBackToThemes;
 
     public GameView() {
@@ -22,7 +21,7 @@ public class GameView {
         mainPanel.setBackground(Color.WHITE);
 
         // Header
-        backButton = new JButton("← Themen");
+        JButton backButton = new JButton("← Themen");
         backButton.setFont(new Font("SansSerif", Font.BOLD, 14));
         backButton.setFocusPainted(false);
         backButton.setBackground(Color.WHITE);
@@ -36,7 +35,7 @@ public class GameView {
         mainPanel.add(headerPanel);
         mainPanel.add(Box.createVerticalStrut(20));
 
-        backButton.addActionListener(e -> {
+        backButton.addActionListener(_ -> {
             if (onBackToThemes != null) onBackToThemes.run();
         });
 
@@ -86,10 +85,6 @@ public class GameView {
         return fiftyFiftyButton;
     }
 
-    public JButton getBackButton() {
-        return backButton;
-    }
-
     public void showQuestion(String question, List<String> answers, IntConsumer answerHandler) {
         questionLabel.setText("<html><center>" + question + "</center></html>");
 
@@ -108,7 +103,7 @@ public class GameView {
             btn.setAlignmentX(Component.CENTER_ALIGNMENT);
             btn.setFocusPainted(false);
             final int index = i;
-            btn.addActionListener(e -> answerHandler.accept(index));
+            btn.addActionListener(_ -> answerHandler.accept(index));
             answerButtons[i] = btn;
 
             answerPanel.add(btn);
@@ -139,11 +134,6 @@ public class GameView {
     public void disableAllAnswers() {
         if (answerButtons == null) return;
         for (JButton b : answerButtons) b.setEnabled(false);
-    }
-
-    public void enableAllAnswers() {
-        if (answerButtons == null) return;
-        for (JButton b : answerButtons) b.setEnabled(true);
     }
 
     public void updateTimer(int seconds) {

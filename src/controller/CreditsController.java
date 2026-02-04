@@ -5,14 +5,12 @@ import view.CreditsView;
 import javax.swing.*;
 
 public class CreditsController {
-    private final  CreditsView view;
     private final JFrame parentFrame;
 
     public CreditsController(CreditsView view, JFrame parentFrame) {
-        this.view = view;
         this.parentFrame = parentFrame;
 
-        view.getCreditsButton().addActionListener(e -> showCreditsDialog());
+        view.getCreditsButton().addActionListener(_ -> showCreditsDialog());
     }
     private void showCreditsDialog() {
         JOptionPane.showMessageDialog(

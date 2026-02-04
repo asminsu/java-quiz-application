@@ -2,7 +2,6 @@ package controller;
 
 import main.MainMenu;
 import model.Question;
-import repository.HighscoreRepository;
 import repository.QuestionRepository;
 import repository.PlayerRepository;
 import view.GameView;
@@ -27,7 +26,6 @@ public class GameController {
 
     private final GameView view;
     private final PlayerRepository playerRepo = new PlayerRepository();
-    private final HighscoreRepository highscoreRepo = new HighscoreRepository(playerRepo);
 
 
     private final String playerName;
@@ -48,7 +46,7 @@ public class GameController {
 
         view.setTimeLimitEnabled(timeLimitEnabled);
 
-        view.getFiftyFiftyButton().addActionListener(e -> useFiftyFifty());
+        view.getFiftyFiftyButton().addActionListener(_ -> useFiftyFifty());
 
         view.setOnBackToThemes(() -> {
             rootPanel.removeAll();
@@ -93,7 +91,7 @@ public class GameController {
         remainingSeconds = 30;
         view.updateTimer(remainingSeconds);
 
-        questionTimer = new Timer(1000, e -> {
+        questionTimer = new Timer(1000, _ -> {
             remainingSeconds--;
             view.updateTimer(remainingSeconds);
 
@@ -125,7 +123,7 @@ public class GameController {
             score += q.getPoints();
             view.markCorrect(selectedIndex);
 
-            javax.swing.Timer t = new javax.swing.Timer(800, e -> {
+            javax.swing.Timer t = new javax.swing.Timer(800, _ -> {
                 index++;
                 loadNextQuestion();
             });
@@ -136,7 +134,7 @@ public class GameController {
             view.markWrong(selectedIndex);
             view.markCorrect(q.getCorrectIndex());
 
-            javax.swing.Timer t = new javax.swing.Timer(800, e -> endGame());
+            javax.swing.Timer t = new javax.swing.Timer(800, _ -> endGame());
             t.setRepeats(false);
             t.start();
         }
@@ -171,12 +169,13 @@ public class GameController {
         }
         java.util.Collections.shuffle(wrongIndices);
 
-        view.hideAnswer(wrongIndices.get(0).intValue());
-        view.hideAnswer(wrongIndices.get(1).intValue());
+        view.hideAnswer(wrongIndices.get(0));
+        view.hideAnswer(wrongIndices.get(1));
 
         fiftyFiftyUsed = true;
         view.getFiftyFiftyButton().setEnabled(false);
     }
+
 }
 
 

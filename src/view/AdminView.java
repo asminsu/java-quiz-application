@@ -88,6 +88,7 @@ public class AdminView extends JPanel {
     public JFrame getFrame() {
         return frame;
     }
+
 }
 
 

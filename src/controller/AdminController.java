@@ -15,32 +15,34 @@ public class AdminController {
         this.view = view;
         this.repo = repo;
 
-        view.getThemaDropdown().addActionListener(e -> loadQuestions());
+        // 🔹 Listener sauber auslagern
+        view.getThemaDropdown().addActionListener(_ -> loadQuestions());
+        view.getAddButton().addActionListener(_ -> handleAdd());
+        view.getEditButton().addActionListener(_ -> handleEdit());
+        view.getDeleteButton().addActionListener(_ -> handleDelete());
 
-        view.getAddButton().addActionListener(e -> showAddQuestionDialog());
-        view.getEditButton().addActionListener(e -> showEditQuestionDialog());
-        view.getDeleteButton().addActionListener(e -> deleteSelectedQuestion());
-
-        loadQuestions();
+        loadQuestions(); // Initiales Laden der Fragen
     }
 
-
-    //Fragen laden
+    // 🔹 1️⃣ Fragen laden
     private void loadQuestions() {
         DefaultListModel<String> listModel = view.getListModel();
         listModel.clear();
 
         String topic = (String) view.getThemaDropdown().getSelectedItem();
+        if (topic == null) return;
+
         List<Question> questions = repo.getQuestionsByTopic(topic);
 
+        // Anzeige formatieren: Nummer + Frage + Schwierigkeit
         for (int i = 0; i < questions.size(); i++) {
-            Question question = questions.get(i);
-            listModel.addElement((i + 1) + ". " + question.getQuestion() + " [" + question.getDifficulty() + "]");
+            Question q = questions.get(i);
+            listModel.addElement((i + 1) + ". " + q.getQuestion() + " [" + q.getDifficulty() + "]");
         }
     }
 
-    //Neue Frage
-    private void showAddQuestionDialog() {
+    // 🔹 2️⃣ Add neue Frage
+    private void handleAdd() {
         JTextField questionField = new JTextField();
         JTextField a1 = new JTextField();
         JTextField a2 = new JTextField();
@@ -75,14 +77,16 @@ public class AdminController {
         );
 
         if (result == JOptionPane.OK_OPTION) {
+            // 🔹 Validation: leere Felder verhindern
+            if (questionField.getText().isBlank() || a1.getText().isBlank() || a2.getText().isBlank()
+                    || a3.getText().isBlank() || a4.getText().isBlank()) {
+                JOptionPane.showMessageDialog(view.getFrame(), "Alle Felder müssen ausgefüllt sein!");
+                return;
+            }
+
             Question q = new Question(
                     questionField.getText(),
-                    new String[]{
-                            a1.getText(),
-                            a2.getText(),
-                            a3.getText(),
-                            a4.getText()
-                    },
+                    new String[]{a1.getText(), a2.getText(), a3.getText(), a4.getText()},
                     correctBox.getSelectedIndex(),
                     (String) view.getThemaDropdown().getSelectedItem(),
                     (Question.Difficulty) difficultyBox.getSelectedItem()
@@ -92,17 +96,19 @@ public class AdminController {
         }
     }
 
-    //Frage bearbeiten
-    private void showEditQuestionDialog() {
+    // 🔹 3️⃣ Edit ausgewählte Frage
+    private void handleEdit() {
         int idx = view.getQuestionList().getSelectedIndex();
-        if (idx == -1) {
-            JOptionPane.showMessageDialog(view.getFrame(),
-                    "Bitte erst eine Frage auswählen!");
+        if (idx == -1) { // Validation: Frage muss ausgewählt sein
+            JOptionPane.showMessageDialog(view.getFrame(), "Bitte erst eine Frage auswählen!");
             return;
         }
+
         String topic = (String) view.getThemaDropdown().getSelectedItem();
+        assert topic != null;
         Question original = repo.getQuestionsByTopic(topic).get(idx);
 
+        // Dialog für Edit (fast identisch wie Add)
         JTextField questionField = new JTextField(original.getQuestion());
         JTextField a1 = new JTextField(original.getAnswers()[0]);
         JTextField a2 = new JTextField(original.getAnswers()[1]);
@@ -140,34 +146,39 @@ public class AdminController {
         );
 
         if (result == JOptionPane.OK_OPTION) {
-            original.setQuestion(questionField.getText());
-            if (result == JOptionPane.OK_OPTION) {
-                // Direkt die Originalfrage editieren
-                original.setQuestion(questionField.getText());
-                original.setAnswers(new String[]{a1.getText(), a2.getText(), a3.getText(), a4.getText()});
-                original.setCorrectIndex(correctBox.getSelectedIndex());
-                original.setDifficulty((Question.Difficulty) difficultyBox.getSelectedItem());
-
-                repo.updateQuestion(original, original);
-                loadQuestions();
+            // 🔹 Validation: leere Felder verhindern
+            if (questionField.getText().isBlank() || a1.getText().isBlank() || a2.getText().isBlank()
+                    || a3.getText().isBlank() || a4.getText().isBlank()) {
+                JOptionPane.showMessageDialog(view.getFrame(), "Alle Felder müssen ausgefüllt sein!");
+                return;
             }
+
+            // 🔹 Original direkt editieren
+            original.setQuestion(questionField.getText());
+            original.setAnswers(new String[]{a1.getText(), a2.getText(), a3.getText(), a4.getText()});
+            original.setCorrectIndex(correctBox.getSelectedIndex());
+            original.setDifficulty((Question.Difficulty) difficultyBox.getSelectedItem());
+
+            repo.updateQuestion(original, original); // Update in Repo
+            loadQuestions();
         }
     }
 
-    //Frage löschen
-    private void deleteSelectedQuestion() {
+    // 🔹 4️⃣ Delete ausgewählte Frage
+    private void handleDelete() {
         int idx = view.getQuestionList().getSelectedIndex();
-        if (idx == -1) {
-            JOptionPane.showMessageDialog(view.getFrame(),
-                    "Bitte erst eine Frage auswählen!");
+        if (idx == -1) { // Validation: Frage muss ausgewählt sein
+            JOptionPane.showMessageDialog(view.getFrame(), "Bitte erst eine Frage auswählen!");
             return;
         }
+
         int confirm = JOptionPane.showConfirmDialog(
                 view.getFrame(),
                 "Willst du diese Frage wirklich löschen?",
                 "Löschen bestätigen",
                 JOptionPane.YES_NO_OPTION
         );
+
         if (confirm == JOptionPane.YES_OPTION) {
             String topic = (String) view.getThemaDropdown().getSelectedItem();
             repo.removeQuestion(topic, idx);

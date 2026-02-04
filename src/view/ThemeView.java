@@ -84,7 +84,7 @@ public class ThemeView {
         mainPanel.add(timeToggle);
 
 
-        timeToggle.addActionListener(e -> {
+        timeToggle.addActionListener(_ -> {
             if (timeToggle.isSelected()) {
                 timeToggle.setText("Hard Mode: ON");
                 timeToggle.setBackground(new Color(70, 120, 200));

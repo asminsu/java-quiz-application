@@ -18,9 +18,9 @@ public class ProfileController {
         loadPlayers();
 
         // Buttons
-        view.getAddButton().addActionListener(e -> addPlayer());
-        view.getEditButton().addActionListener(e -> editPlayer());
-        view.getDeleteButton().addActionListener(e -> deletePlayer());
+        view.getAddButton().addActionListener(_ -> addPlayer());
+        view.getEditButton().addActionListener(_ -> editPlayer());
+        view.getDeleteButton().addActionListener(_ -> deletePlayer());
     }
 
     private void loadPlayers() {
@@ -72,7 +72,7 @@ public class ProfileController {
         // Spieler updaten
         p.setName(newName);
         p.setHighScore(newScore);
-        repo.update(p);
+        repo.update();
 
         // MainMenu aktualisieren
         if (MainMenu.getCurrentPlayerName().equals(oldName)) {

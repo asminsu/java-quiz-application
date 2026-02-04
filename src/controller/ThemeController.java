@@ -16,7 +16,7 @@ public class ThemeController {
 
         MainMenu.hideAdminButton();
 
-        view.getBackButton().addActionListener(e -> {
+        view.getBackButton().addActionListener(_ -> {
             rootPanel.removeAll();
             MainMenu.showMainMenu(playerName);
             MainMenu.showAdminButton();
@@ -30,7 +30,7 @@ public class ThemeController {
         for (var comp : view.getMainPanel().getComponents()) {
             if (comp instanceof JButton button) {
                 final String thema = themen.get(buttonIndex);
-                button.addActionListener(e -> {
+                button.addActionListener(_ -> {
                     rootPanel.removeAll();
                     // Spiel starten
                     boolean timeLimit = view.isTimeLimitEnabled();

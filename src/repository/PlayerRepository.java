@@ -33,7 +33,7 @@ public class PlayerRepository {
         syncHighscoresCSV();
     }
 
-    public void update(Player p) {
+    public void update() {
         saveToCSV();
         syncHighscoresCSV();
     }

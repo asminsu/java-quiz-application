@@ -29,7 +29,6 @@ public class MainMenu {
     private static final Color TEXT_WHITE = Color.WHITE;
 
     // Aktueller Score und Spieler
-    private static final int lastScore = 0;
     private static String currentPlayerName;
 
     // Buttons

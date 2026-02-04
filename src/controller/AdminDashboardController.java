@@ -25,18 +25,18 @@ public class AdminDashboardController {
 
     private void init() {
         // --- Zurück zum Hauptmenü ---
-        dashboard.getBackButton().addActionListener(e -> {
+        dashboard.getBackButton().addActionListener(_ -> {
             frame.setContentPane(mainMenuPanel);
             frame.revalidate();
             frame.repaint();
         });
 
         // --- Profile verwalten ---
-        dashboard.getProfileButton().addActionListener(e -> {
+        dashboard.getProfileButton().addActionListener(_ -> {
             ProfileView profilePanel = new ProfileView();
             new ProfileController(profilePanel, new PlayerRepository());
 
-            profilePanel.getBackButton().addActionListener(ev -> {
+            profilePanel.getBackButton().addActionListener(_ -> {
                 frame.setContentPane(dashboard); // Zurück zum Dashboard
                 frame.revalidate();
                 frame.repaint();
@@ -47,11 +47,11 @@ public class AdminDashboardController {
         });
 
         // --- Fragen verwalten ---
-        dashboard.getQuestionsButton().addActionListener(e -> {
+        dashboard.getQuestionsButton().addActionListener(_ -> {
             AdminView adminView = new AdminView(); // Dein Fragen-Panel
             new AdminController(adminView, new QuestionRepository());
 
-            adminView.getBackButton().addActionListener(ev -> {
+            adminView.getBackButton().addActionListener(_ -> {
                 frame.setContentPane(dashboard);
                 frame.revalidate();
                 frame.repaint();

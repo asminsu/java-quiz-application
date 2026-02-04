@@ -1,61 +1,62 @@
-id,topic,question,answerA,answerB,answerC,answerD,correctAnswer
-1;🔬 Naturwissenschaften;Welche Farbe hat Chlorophyll?;Rot;Blau;Grün;Gelb;3
-2;🔬 Naturwissenschaften;Welche Gasart produziert eine brennende Kerze hauptsächlich?;Sauerstoff;Kohlenstoffdioxid;Stickstoff;Helium;2
-3;🔬 Naturwissenschaften;Welches dieser Elemente ist ein Edelgas?;Neon;Sauerstoff;Eisen;Wasserstoff;1
-4;🔬 Naturwissenschaften;Was passiert, wenn Wasser gefriert?;Es wird gasförmig;Es wird fest;Es bleibt flüssig;Es verdampft;2
-5;🔬 Naturwissenschaften;Welche Kraft hält uns auf der Erde?;Gravitation;Reibung;Magnetkraft;Elektrizität;1
-6;🔬 Naturwissenschaften;Welche Einheit misst elektrische Stromstärke?;Volt;Ohm;Ampere;Watt;3
-7;🔬 Naturwissenschaften;Was ist das häufigste Element im Universum?;Sauerstoff;Wasserstoff;Kohlenstoff;Helium;2
-8;🔬 Naturwissenschaften;Welches dieser Teilchen hat keine elektrische Ladung?;Proton;Neutron;Elektron;Positron;2
-9;🔬 Naturwissenschaften;Was ist die SI-Einheit der Energie?;Joule;Newton;Watt;Volt;1
-10;🔬 Naturwissenschaften;Was passiert bei der Photosynthese in Pflanzen?;Energie aus Licht in chemische Energie umwandeln;CO2 verbrennen;Stickstoff fixieren;Wasserstoff erzeugen;1
-11;🔬 Naturwissenschaften;Welches Organell produziert ATP in Zellen?;Ribosom;Mitochondrium;Zellkern;Golgi-Apparat;2
-12;🔬 Naturwissenschaften;Was ist ein Isotop?;Ein Atom mit unterschiedlicher Protonenzahl;Ein Atom mit unterschiedlicher Neutronenzahl;Ein Molekül aus zwei Atomen;Ein Elektron in einem höheren Orbital;2
-13;🔬 Naturwissenschaften;Welche Art von Bindung besteht zwischen zwei Wasserstoff- und einem Sauerstoffatom im Wassermolekül?;Ionisch;Metallisch;Kovalent;Wasserstoffbrücken;3
-14;🔬 Naturwissenschaften;Wie viele Chromosomen hat ein menschlicher Körper in normalen Zellen?;23;46;44;22;2
-15;🔬 Naturwissenschaften;Welches Gesetz beschreibt die Beziehung zwischen Stromstärke, Spannung und Widerstand?;Newtons Gesetz;Ohmsches Gesetz;Coulombsches Gesetz;Faradaysches Gesetz;2
-16;📖 Geschichte;Wer war der erste Präsident der Vereinigten Staaten?;George Washington;Thomas Jefferson;John Adams;Benjamin Franklin;1
-17;📖 Geschichte;In welchem Jahr begann der Zweite Weltkrieg in Europa?;1918;1933;1939;1941;3
-18;📖 Geschichte;Welche Zivilisation errichtete die Pyramiden von Gizeh?;Sumerer;Ägypter;Hethiter;Assyrer;2
-19;📖 Geschichte;Welches Ereignis gilt als Beginn der Französischen Revolution?;Sturm auf die Bastille;Ballhausschwur;Hinrichtung Ludwigs XVI.;Thermidorianischer Umsturz;1
-20;📖 Geschichte;Wer verfasste gemeinsam mit Friedrich Engels das Kommunistische Manifest?;Max Weber;Karl Marx;Georg Hegel;Rosa Luxemburg;2
-21;📖 Geschichte;In welchem Jahr fiel die Berliner Mauer?;1987;1989;1990;1991;2
-22;📖 Geschichte;Welche Staatsform hatte Deutschland laut Weimarer Verfassung?;Zentralstaat;Parlamentarische Republik;Präsidialdiktatur;Konstitutionelle Monarchie;2
-23;📖 Geschichte;Welcher Vertrag beendete offiziell den Ersten Weltkrieg?;Potsdamer Abkommen;Vertrag von Versailles;Londoner Vertrag;Genfer Abkommen;2
-24;📖 Geschichte;Welche Epoche wird typischerweise zwischen Mittelalter und Barock eingeordnet?;Aufklärung;Renaissance;Romantik;Klassizismus;2
-25;📖 Geschichte;Welche Stadt war provisorische Hauptstadt der BRD von 1949 bis 1990?;Frankfurt;Bonn;Berlin;Hamburg;2
-26;📖 Geschichte;Welche Ursache hatte den größten unmittelbaren Einfluss auf den Ausbruch des Ersten Weltkriegs?;Imperialismus;Bündnissysteme;Attentat von Sarajevo;Industrialisierung;3
-27;📖 Geschichte;Welche Funktion hatte der Reichspräsident in der Weimarer Republik laut Artikel 48?;Leitung des Reichstags;Notverordnungen erlassen;Ernennung der Länderregierungen;Gesetzesinitiative;2
-28;📖 Geschichte;Welche Konferenz legte 1945 die Nachkriegsordnung Deutschlands fest?;Jalta-Konferenz;Potsdamer Konferenz;Teheran-Konferenz;Genfer Konferenz;2
-29;📖 Geschichte;Was bezeichnet der Begriff „Realpolitik“ im Kontext Bismarcks?;Ideologische Außenpolitik;Machtpolitisches Handeln ohne Ideale;Militärische Expansion;Demokratische Reformpolitik;2
-30;📖 Geschichte;Welches Ereignis markiert historiographisch das Ende der Antike?;Teilung des Römischen Reiches;Untergang Westroms 476;Christianisierung Europas;Justinianische Reformen;2
-31;⚽ Sport;Wie viele Spieler stehen bei einer Fußballmannschaft gleichzeitig auf dem Feld?;9;10;11;12;3
-32;⚽ Sport;Wie lange dauert ein reguläres Fußballspiel?;60 Minuten;80 Minuten;90 Minuten;100 Minuten;3
-33;⚽ Sport;Welche Farbe hat die Karte bei einem Platzverweis im Fußball?;Gelb;Blau;Grün;Rot;4
-34;⚽ Sport;Wie viele Ringe hat das olympische Symbol?;4;5;6;7;2
-35;⚽ Sport;Wie nennt man im Tennis einen Spielstand von 40:40?;Break;Einstand;Matchball;Satzball;2
-36;⚽ Sport;Wie viele Spieler hat ein Basketballteam gleichzeitig auf dem Feld?;4;5;6;7;2
-37;⚽ Sport;Wie lange dauert ein reguläres NBA-Spiel?;40 Minuten;48 Minuten;60 Minuten;50 Minuten;2
-38;⚽ Sport;Welches Land gewann die erste Fußball-Weltmeisterschaft 1930?;Deutschland;Uruguay;Brasilien;Argentinien;2
-39;⚽ Sport;Wie viele Punkte zählt ein Touchdown im American Football?;3;6;7;10;2
-40;⚽ Sport;Welche Sportart kombiniert Schwimmen, Radfahren und Laufen?;Triathlon;Biathlon;Duathlon;Pentathlon;1
-41;⚽ Sport;Welche Mannschaft hat die meisten Champions-League-Titel?;AC Milan;FC Bayern;Real Madrid;FC Barcelona;3
-42;⚽ Sport;Wer hält den Rekord für die meisten Olympia-Goldmedaillen?;Usain Bolt;Michael Phelps;Larisa Latynina;Mark Spitz;2
-43;⚽ Sport;Welche Sportart wird bei den Olympischen Winterspielen nicht ausgetragen?;Eishockey;Ski Alpin;Bobfahren;Motorradrennen;4
-44;⚽ Sport;Wer war der erste Gewinner des Ballon d'Or?;Stanley Matthews;Alfredo Di Stefano;Lionel Messi;Cristiano Ronaldo;1
-45;⚽ Sport;Welche Taktik im Fußball bedeutet, den Gegner früh unter Druck zu setzen?;Offensivpressing;Tiefenverteidigung;Konterspiel;Flügelspiel;1
-46;🎬 Film & TV;Wer spielte die Hauptrolle im Film „Titanic“?;Brad Pitt;Leonardo DiCaprio;Johnny Depp;Tom Cruise;2
-47;🎬 Film & TV;Welche Serie spielt in der fiktiven Welt von Westeros?;Vikings;Game of Thrones;The Witcher;Breaking Bad;2
-48;🎬 Film & TV;Wer ist Harry Potters bester Freund?;Ron Weasley;Draco Malfoy;Neville Longbottom;Hermione Granger;1
-49;🎬 Film & TV;Welche Farbe hat die Pille, die Neo in „Matrix“ nimmt, um die Wahrheit zu erfahren?;Blau;Grün;Rot;Gelb;3
-50;🎬 Film & TV;In welchem Film taucht der Charakter Darth Vader auf?;Star Trek;Star Wars;Avatar;Dune;2
-51;🎬 Film & TV;In welchem Film kocht ein Chemielehrer Drogen?;Narcos;Breaking Bad;Better Call Saul;Ozark;2
-52;🎬 Film & TV;Wie heißt das Königreich in „Der König der Löwen“?;Narnia;Wakanda;Pride Lands;Atlantis;3
-53;🎬 Film & TV;Welche Serie spielt hauptsächlich in einem Gefängnis?;Lost;Prison Break;The Walking Dead;Dexter;2
-54;🎬 Film & TV;Wer führte Regie bei „Avatar“?;Steven Spielberg;Christopher Nolan;James Cameron;Ridley Scott;3
-55;🎬 Film & TV;Welche Filmreihe handelt von einem Ring?;Harry Potter;Der Hobbit;Der Herr der Ringe;Narnia;3
-56;🎬 Film & TV;Wie heißt der Schneemann in „Die Eiskönigin“?;Sven;Olaf;Kristoff;Hans;2
-57;🎬 Film & TV;In welchem Film geht es um Träume innerhalb von Träumen?;Interstellar;Tenet;Inception;Shutter Island;3
-58;🎬 Film & TV;Wie heißt der berühmte Detektiv mit der Pfeife?;Hercule Poirot;Sherlock Holmes;Columbo;Miss Marple;1
-59;🎬 Film & TV;Welche Filmfigur sagt: „Ich bin dein Vater“?;Yoda;Darth Vader;Luke Skywalker;Obi-Wan Kenobi;2
-60;🎬 Film & TV;Welche Serie basiert auf den Büchern von Andrzej Sapkowski?;Vikings;The Witcher;The Wheel of Time;Game of Thrones;2
+id;topic;question;answerA;answerB;answerC;answerD;correctAnswer;difficulty
+1;🔬 Naturwissenschaften;Welche Farbe hat Chlorophyll?;Rot;Blau;Grün;Gelb;3;EASY
+2;🔬 Naturwissenschaften;Welche Gasart produziert eine brennende Kerze hauptsächlich?;Sauerstoff;Kohlenstoffdioxid;Stickstoff;Helium;2;EASY
+3;🔬 Naturwissenschaften;Welches dieser Elemente ist ein Edelgas?;Neon;Sauerstoff;Eisen;Wasserstoff;1;EASY
+4;🔬 Naturwissenschaften;Was passiert, wenn Wasser gefriert?;Es wird gasförmig;Es wird fest;Es bleibt flüssig;Es verdampft;2;EASY
+5;🔬 Naturwissenschaften;Welche Kraft hält uns auf der Erde?;Gravitation;Reibung;Magnetkraft;Elektrizität;1;EASY
+6;🔬 Naturwissenschaften;Welche Einheit misst elektrische Stromstärke?;Volt;Ohm;Ampere;Watt;3;MEDIUM
+7;🔬 Naturwissenschaften;Was ist das häufigste Element im Universum?;Sauerstoff;Wasserstoff;Kohlenstoff;Helium;2;MEDIUM
+8;🔬 Naturwissenschaften;Welches dieser Teilchen hat keine elektrische Ladung?;Proton;Neutron;Elektron;Positron;2;MEDIUM
+9;🔬 Naturwissenschaften;Was ist die SI-Einheit der Energie?;Joule;Newton;Watt;Volt;1;MEDIUM
+10;🔬 Naturwissenschaften;Was passiert bei der Photosynthese in Pflanzen?;Energie aus Licht in chemische Energie umwandeln;CO2 verbrennen;Stickstoff fixieren;Wasserstoff erzeugen;1;MEDIUM
+11;🔬 Naturwissenschaften;Welches Organell produziert ATP in Zellen?;Ribosom;Mitochondrium;Zellkern;Golgi-Apparat;2;HARD
+12;🔬 Naturwissenschaften;Was ist ein Isotop?;Ein Atom mit unterschiedlicher Protonenzahl;Ein Atom mit unterschiedlicher Neutronenzahl;Ein Molekül aus zwei Atomen;Ein Elektron in einem höheren Orbital;2;HARD
+13;🔬 Naturwissenschaften;Welche Art von Bindung besteht zwischen zwei Wasserstoff- und einem Sauerstoffatom im Wassermolekül?;Ionisch;Metallisch;Kovalent;Wasserstoffbrücken;3;HARD
+14;🔬 Naturwissenschaften;Wie viele Chromosomen hat ein menschlicher Körper in normalen Zellen?;23;46;44;22;2;HARD
+15;🔬 Naturwissenschaften;Welches Gesetz beschreibt die Beziehung zwischen Stromstärke, Spannung und Widerstand?;Newtons Gesetz;Ohmsches Gesetz;Coulombsches Gesetz;Faradaysches Gesetz;2;HARD
+16;📖 Geschichte;Wer war der erste Präsident der Vereinigten Staaten?;George Washington;Thomas Jefferson;John Adams;Benjamin Franklin;1;EASY
+17;📖 Geschichte;In welchem Jahr begann der Zweite Weltkrieg in Europa?;1918;1933;1939;1941;3;EASY
+18;📖 Geschichte;Welche Zivilisation errichtete die Pyramiden von Gizeh?;Sumerer;Ägypter;Hethiter;Assyrer;2;EASY
+19;📖 Geschichte;Welches Ereignis gilt als Beginn der Französischen Revolution?;Sturm auf die Bastille;Ballhausschwur;Hinrichtung Ludwigs XVI.;Thermidorianischer Umsturz;1;EASY
+20;📖 Geschichte;Wer verfasste gemeinsam mit Friedrich Engels das Kommunistische Manifest?;Max Weber;Karl Marx;Georg Hegel;Rosa Luxemburg;2;EASY
+21;📖 Geschichte;In welchem Jahr fiel die Berliner Mauer?;1987;1989;1990;1991;2;MEDIUM
+22;📖 Geschichte;Welche Staatsform hatte Deutschland laut Weimarer Verfassung?;Zentralstaat;Parlamentarische Republik;Präsidialdiktatur;Konstitutionelle Monarchie;2;MEDIUM
+23;📖 Geschichte;Welcher Vertrag beendete offiziell den Ersten Weltkrieg?;Potsdamer Abkommen;Vertrag von Versailles;Londoner Vertrag;Genfer Abkommen;2;MEDIUM
+24;📖 Geschichte;Welche Epoche wird typischerweise zwischen Mittelalter und Barock eingeordnet?;Aufklärung;Renaissance;Romantik;Klassizismus;2;MEDIUM
+25;📖 Geschichte;Welche Stadt war provisorische Hauptstadt der BRD von 1949 bis 1990?;Frankfurt;Bonn;Berlin;Hamburg;2;MEDIUM
+26;📖 Geschichte;Welche Ursache hatte den größten unmittelbaren Einfluss auf den Ausbruch des Ersten Weltkriegs?;Imperialismus;Bündnissysteme;Attentat von Sarajevo;Industrialisierung;3;HARD
+27;📖 Geschichte;Welche Funktion hatte der Reichspräsident in der Weimarer Republik laut Artikel 48?;Leitung des Reichstags;Notverordnungen erlassen;Ernennung der Länderregierungen;Gesetzesinitiative;2;HARD
+28;📖 Geschichte;Welche Konferenz legte 1945 die Nachkriegsordnung Deutschlands fest?;Jalta-Konferenz;Potsdamer Konferenz;Teheran-Konferenz;Genfer Konferenz;2;HARD
+29;📖 Geschichte;Was bezeichnet der Begriff „Realpolitik“ im Kontext Bismarcks?;Ideologische Außenpolitik;Machtpolitisches Handeln ohne Ideale;Militärische Expansion;Demokratische Reformpolitik;2;HARD
+30;📖 Geschichte;Welches Ereignis markiert historiographisch das Ende der Antike?;Teilung des Römischen Reiches;Untergang Westroms 476;Christianisierung Europas;Justinianische Reformen;2;HARD
+31;⚽ Sport;Wie viele Spieler stehen bei einer Fußballmannschaft gleichzeitig auf dem Feld?;9;10;11;12;3;EASY
+32;⚽ Sport;Wie lange dauert ein reguläres Fußballspiel?;60 Minuten;80 Minuten;90 Minuten;100 Minuten;3;EASY
+33;⚽ Sport;Welche Farbe hat die Karte bei einem Platzverweis im Fußball?;Gelb;Blau;Grün;Rot;4;EASY
+34;⚽ Sport;Wie viele Ringe hat das olympische Symbol?;4;5;6;7;2;EASY
+35;⚽ Sport;Wie nennt man im Tennis einen Spielstand von 40:40?;Break;Einstand;Matchball;Satzball;2;EASY
+36;⚽ Sport;Wie viele Spieler hat ein Basketballteam gleichzeitig auf dem Feld?;4;5;6;7;2;MEDIUM
+37;⚽ Sport;Wie lange dauert ein reguläres NBA-Spiel?;40 Minuten;48 Minuten;60 Minuten;50 Minuten;2;MEDIUM
+38;⚽ Sport;Welches Land gewann die erste Fußball-Weltmeisterschaft 1930?;Deutschland;Uruguay;Brasilien;Argentinien;2;MEDIUM
+39;⚽ Sport;Wie viele Punkte zählt ein Touchdown im American Football?;3;6;7;10;2;MEDIUM
+40;⚽ Sport;Welche Sportart kombiniert Schwimmen, Radfahren und Laufen?;Triathlon;Biathlon;Duathlon;Pentathlon;1;MEDIUM
+41;⚽ Sport;Welche Mannschaft hat die meisten Champions-League-Titel?;AC Milan;FC Bayern;Real Madrid;FC Barcelona;3;HARD
+42;⚽ Sport;Wer hält den Rekord für die meisten Olympia-Goldmedaillen?;Usain Bolt;Michael Phelps;Larisa Latynina;Mark Spitz;2;HARD
+43;⚽ Sport;Welche Sportart wird bei den Olympischen Winterspielen nicht ausgetragen?;Eishockey;Ski Alpin;Bobfahren;Motorradrennen;4;HARD
+44;⚽ Sport;Wer war der erste Gewinner des Ballon d'Or?;Stanley Matthews;Alfredo Di Stefano;Lionel Messi;Cristiano Ronaldo;1;HARD
+45;⚽ Sport;Welche Taktik im Fußball bedeutet, den Gegner früh unter Druck zu setzen?;Offensivpressing;Tiefenverteidigung;Konterspiel;Flügelspiel;1;HARD
+46;🎬 Film & TV;Wer spielte die Hauptrolle im Film „Titanic“?;Brad Pitt;Leonardo DiCaprio;Johnny Depp;Tom Cruise;2;EASY
+47;🎬 Film & TV;Welche Serie spielt in der fiktiven Welt von Westeros?;Vikings;Game of Thrones;The Witcher;Breaking Bad;2;EASY
+48;🎬 Film & TV;Wer ist Harry Potters bester Freund?;Ron Weasley;Draco Malfoy;Neville Longbottom;Hermione Granger;1;EASY
+49;🎬 Film & TV;Welche Farbe hat die Pille, die Neo in „Matrix“ nimmt, um die Wahrheit zu erfahren?;Blau;Grün;Rot;Gelb;3;EASY
+50;🎬 Film & TV;In welchem Film taucht der Charakter Darth Vader auf?;Star Trek;Star Wars;Avatar;Dune;2;EASY
+51;🎬 Film & TV;In welchem Film kocht ein Chemielehrer Drogen?;Narcos;Breaking Bad;Better Call Saul;Ozark;2;MEDIUM
+52;🎬 Film & TV;Wie heißt das Königreich in „Der König der Löwen“?;Narnia;Wakanda;Pride Lands;Atlantis;3;MEDIUM
+53;🎬 Film & TV;Welche Serie spielt hauptsächlich in einem Gefängnis?;Lost;Prison Break;The Walking Dead;Dexter;2;MEDIUM
+54;🎬 Film & TV;Wer führte Regie bei „Avatar“?;Steven Spielberg;Christopher Nolan;James Cameron;Ridley Scott;3;MEDIUM
+55;🎬 Film & TV;Welche Filmreihe handelt von einem Ring?;Harry Potter;Der Hobbit;Der Herr der Ringe;Narnia;3;MEDIUM
+56;🎬 Film & TV;Wie heißt der Schneemann in „Die Eiskönigin“?;Sven;Olaf;Kristoff;Hans;2;HARD
+57;🎬 Film & TV;In welchem Film geht es um Träume innerhalb von Träumen?;Interstellar;Tenet;Inception;Shutter Island;3;HARD
+58;🎬 Film & TV;Wie heißt der berühmte Detektiv mit der Pfeife?;Hercule Poirot;Sherlock Holmes;Columbo;Miss Marple;1;HARD
+59;🎬 Film & TV;Welche Filmfigur sagt: „Ich bin dein Vater“?;Yoda;Darth Vader;Luke Skywalker;Obi-Wan Kenobi;2;HARD
+60;🎬 Film & TV;Welche Serie basiert auf den Büchern von Andrzej Sapkowski?;Vikings;The Witcher;The Wheel of Time;Game of Thrones;2;HARD
+

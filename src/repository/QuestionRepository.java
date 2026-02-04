@@ -93,23 +93,23 @@ public class QuestionRepository {
     //Änderung in Csv speichern
     private void saveToCSV() {
         try (PrintWriter pw = new PrintWriter(new FileWriter(CSV_FILE))) {
-            //Header
-            pw.println("id,topic,question,answerA,answerB,answerC,answerD,correctAnswer");
+            // Header
+            pw.println("id;topic;question;answerA;answerB;answerC;answerD;correctAnswer;difficulty");
             int id = 1;
             for (Question q : allQuestions) {
-                // Intern 0-basiert, in CSV 1-basiert speichern
-                pw.printf("%d;%s;%s;%s;%s;%s;%s;%d%n",
-                id++,
-                q.getTopic(),
-                q.getQuestion(),
-                q.getAnswers()[0],
-                q.getAnswers()[1],
-                q.getAnswers()[2],
-                q.getAnswers()[3],
-                q.getCorrectIndex() + 1
-            );
-        }
-    } catch (IOException e) {
+                pw.printf("%d;%s;%s;%s;%s;%s;%s;%d;%s%n",
+                        id++,
+                        q.getTopic(),
+                        q.getQuestion(),
+                        q.getAnswers()[0],
+                        q.getAnswers()[1],
+                        q.getAnswers()[2],
+                        q.getAnswers()[3],
+                        q.getCorrectIndex() + 1, // CSV 1-basiert
+                        q.getDifficulty().name() // 🔹 Difficulty speichern
+                );
+            }
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
