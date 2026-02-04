@@ -2,37 +2,43 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
+import java.util.List;
 import java.util.function.IntConsumer;
 
 public class GameView {
-    private JFrame frame;
-    private JPanel mainPanel;
-    private JPanel answerPanel;
+
+    private final JPanel mainPanel;
+    private final JPanel answerPanel;  // Panel für Antwortbuttons
     private JLabel questionLabel;
-    private JLabel timerLabel;
     private JButton[] answerButtons;
+    private JLabel timerLabel;
     private JButton fiftyFiftyButton;
     private JButton backButton;
-    private IntConsumer answerHandler;
     private Runnable onBackToThemes;
 
-    private final Color BUTTON_COLOR = new Color(220, 240, 255);
-
     public GameView() {
-        this(false); // Standard: kein erweiterter Modus
-    }
-
-    public GameView(boolean extendedMode) {
-        frame = new JFrame("Quiz");
-        frame.setSize(400, 600);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
         mainPanel = new JPanel();
-        mainPanel.setBackground(Color.WHITE);
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-        mainPanel.add(Box.createVerticalStrut(50));
+        mainPanel.setBackground(Color.WHITE);
+
+        // Header
+        backButton = new JButton("← Themen");
+        backButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        backButton.setFocusPainted(false);
+        backButton.setBackground(Color.WHITE);
+        backButton.setForeground(new Color(70, 120, 200));
+        backButton.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(Color.WHITE);
+        headerPanel.add(backButton, BorderLayout.EAST);
+        headerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        mainPanel.add(headerPanel);
+        mainPanel.add(Box.createVerticalStrut(20));
+
+        backButton.addActionListener(e -> {
+            if (onBackToThemes != null) onBackToThemes.run();
+        });
 
         // Frage-Label
         questionLabel = new JLabel("", SwingConstants.CENTER);
@@ -42,23 +48,21 @@ public class GameView {
         mainPanel.add(questionLabel);
         mainPanel.add(Box.createVerticalStrut(20));
 
-        // Timer-Label (nur im erweiterten Modus sichtbar)
-        timerLabel = new JLabel("", SwingConstants.CENTER);
+        // Timer-Label
+        timerLabel = new JLabel("⏱ 30 s", SwingConstants.CENTER);
         timerLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
         timerLabel.setForeground(new Color(70, 120, 200));
         timerLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        timerLabel.setVisible(extendedMode);
         mainPanel.add(timerLabel);
         mainPanel.add(Box.createVerticalStrut(20));
 
-        // 50:50 Button (nur im erweiterten Modus sichtbar)
+        // 50:50 Button
         fiftyFiftyButton = new JButton("50:50 Joker");
         fiftyFiftyButton.setFont(new Font("SansSerif", Font.BOLD, 14));
         fiftyFiftyButton.setBackground(new Color(230, 230, 230));
         fiftyFiftyButton.setForeground(new Color(70, 120, 200));
         fiftyFiftyButton.setFocusPainted(false);
         fiftyFiftyButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        fiftyFiftyButton.setVisible(extendedMode);
         mainPanel.add(fiftyFiftyButton);
         mainPanel.add(Box.createVerticalStrut(20));
 
@@ -67,22 +71,6 @@ public class GameView {
         answerPanel.setLayout(new BoxLayout(answerPanel, BoxLayout.Y_AXIS));
         answerPanel.setBackground(Color.WHITE);
         mainPanel.add(answerPanel);
-
-        // Antwort-Buttons erstellen
-        answerButtons = new JButton[4];
-        for (int i = 0; i < 4; i++) {
-            answerButtons[i] = new JButton();
-            answerButtons[i].setFont(new Font("SansSerif", Font.PLAIN, 16));
-            answerButtons[i].setBackground(BUTTON_COLOR);
-            answerButtons[i].setFocusPainted(false);
-            answerButtons[i].setAlignmentX(Component.CENTER_ALIGNMENT);
-            answerButtons[i].setMaximumSize(new Dimension(300, 50));
-            answerPanel.add(answerButtons[i]);
-            answerPanel.add(Box.createVerticalStrut(10));
-        }
-
-        frame.add(mainPanel);
-        frame.setVisible(true);
     }
 
     // ---------------- PUBLIC API ----------------
@@ -102,46 +90,42 @@ public class GameView {
         return backButton;
     }
 
-    public void setanswerHandler(IntConsumer handler) {
-        this.answerHandler = handler;
-    }
-
-    public void showQuestion(String question, String[] answers, IntConsumer handler) {
+    public void showQuestion(String question, List<String> answers, IntConsumer answerHandler) {
         questionLabel.setText("<html><center>" + question + "</center></html>");
 
-        for (int i = 0; i < answers.length && i < answerButtons.length; i++) {
-            int idx = i;
-            answerButtons[i].setText(answers[i]);
-            answerButtons[i].setVisible(true);
-            answerButtons[i].setEnabled(true);
+        // alte Antwortbuttons entfernen
+        answerPanel.removeAll();
 
-            for (ActionListener listener : answerButtons[i].getActionListeners()) {
-                answerButtons[i].removeActionListener(listener);
-            }
-            answerButtons[i].addActionListener(e -> handler.accept(idx));
+        answerButtons = new JButton[answers.size()];
+        Color BUTTON_COLOR = new Color(240, 240, 240);
+
+        for (int i = 0; i < answers.size(); i++) {
+            JButton btn = new JButton(answers.get(i));
+            btn.setFont(new Font("SansSerif", Font.BOLD, 18));
+            btn.setForeground(new Color(70, 120, 200));
+            btn.setBackground(BUTTON_COLOR);
+            btn.setMaximumSize(new Dimension(300, 50));
+            btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+            btn.setFocusPainted(false);
+            final int index = i;
+            btn.addActionListener(e -> answerHandler.accept(index));
+            answerButtons[i] = btn;
+
+            answerPanel.add(btn);
+            answerPanel.add(Box.createVerticalStrut(15));
         }
-        resetButtonColors();
+
         answerPanel.revalidate();
         answerPanel.repaint();
     }
 
-    public void resetButtonColors() {
-        for (JButton b : answerButtons) {
-            b.setBackground(BUTTON_COLOR);
-        }
-    }
-
     public void markCorrect(int index) {
-        if (index >= 0 && index < answerButtons.length) {
-            answerButtons[index].setBackground(Color.GREEN);
-        }
+        answerButtons[index].setBackground(Color.GREEN);
         disableAllAnswers();
     }
 
     public void markWrong(int index) {
-        if (index >= 0 && index < answerButtons.length) {
-            answerButtons[index].setBackground(Color.RED);
-        }
+        answerButtons[index].setBackground(Color.RED);
         disableAllAnswers();
     }
 
@@ -154,24 +138,16 @@ public class GameView {
 
     public void disableAllAnswers() {
         if (answerButtons == null) return;
-        for (JButton b : answerButtons) {
-            b.setEnabled(false);
-        }
+        for (JButton b : answerButtons) b.setEnabled(false);
     }
 
     public void enableAllAnswers() {
         if (answerButtons == null) return;
-        for (JButton b : answerButtons) {
-            b.setEnabled(true);
-        }
+        for (JButton b : answerButtons) b.setEnabled(true);
     }
 
     public void updateTimer(int seconds) {
-        timerLabel.setText("Zeit: " + seconds + " s");
-    }
-
-    public void showEndMessage(String message) {
-        JOptionPane.showMessageDialog(frame, message);
-        frame.dispose();
+        timerLabel.setText("⏱ Zeit: " + seconds + " s");
     }
 }
+

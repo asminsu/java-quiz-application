@@ -1,108 +1,58 @@
 package repository;
 
-import model.Highscore;
 import model.Player;
 
-import java.io.*;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
+/**
+ * Repository für Highscores.
+ * Nutzt PlayerRepository als Basis, daher bleiben alle Scores konsistent.
+ */
 public class HighscoreRepository {
 
-    private final File file = new File("src/data/highscores.csv");
-    private final File playerFile = new File("src/data/player.csv");
-    private final List<Highscore> highscores;
+    private final PlayerRepository playerRepo;
 
-    public HighscoreRepository() {
-        this.highscores = new ArrayList<>();
-        if (!file.exists()) {
-            try {
-                file.getParentFile().mkdirs();
-                try (PrintWriter pw = new PrintWriter(file)) {
-                    pw.println("Name,Score");
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-        loadFromCSV();
+    public HighscoreRepository(PlayerRepository playerRepo) {
+        this.playerRepo = playerRepo;
     }
 
-    private void loadFromCSV() {
-        highscores.clear();
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            br.readLine(); // Header überspringen
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (line.isBlank()) continue;
-
-                String[] parts = line.split(",");
-                if (parts.length < 2) continue;
-                String name = parts[0];
-                int score = Integer.parseInt(parts[1]);
-                highscores.add(new Highscore(name, score));
-            }
-        } catch (IOException | NumberFormatException e) {
-            e.printStackTrace();
-        }
+    /**
+     * Gibt den Highscore eines Spielers zurück.
+     * Falls der Spieler noch keinen Score hat, wird "0" zurückgegeben.
+     */
+    public String getUserHighscore(String name) {
+        Player p = playerRepo.findByName(name);
+        if (p == null) return "0"; // kein Spieler
+        return String.valueOf(p.getHighScore());
     }
 
-    private void saveToCSV() {
-        // Highscores speichern
-        try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
-            pw.println("Name,Score");
-            for (Highscore h : highscores) {
-                pw.println(h.getName() + "," + h.getScore());
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Auch Player CSV synchronisieren
-        saveToPlayerCSV();
-    }
-
-    private void saveToPlayerCSV() {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(playerFile))) {
-            pw.println("Name,HighScore");
-            for (Highscore h : highscores) {
-                pw.println(h.getName() + "," + h.getScore());
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public Highscore findByName(String name) {
-        return highscores.stream()
-                .filter(hs -> hs.getName().equalsIgnoreCase(name))
-                .findFirst()
-                .orElse(null);
-    }
-
+    /**
+     * Aktualisiert den Highscore eines Spielers.
+     * Neuer Score wird nur gesetzt, wenn er höher ist als der aktuelle.
+     */
     public void updateOrAddHighscore(String name, int newScore) {
-        Highscore existing = findByName(name);
-        if (existing != null) {
-            // Nur aktualisieren wenn neuer Score höher ist
-            if (newScore > existing.getScore()) {
-                existing.setScore(newScore);
-                saveToCSV();
-            }
-        } else {
-            highscores.add(new Highscore(name, newScore));
-            saveToCSV();
-        }
+        playerRepo.updateHighScore(name, newScore);
     }
 
-    public void addHighscore(Highscore h) {
-        highscores.add(h);
-        saveToCSV();
-    }
-
-    public List<Highscore> getHighscores() {
-        return highscores.stream()
-                .sorted(Comparator.comparingInt(Highscore::getScore).reversed())
-                .toList();
+    /**
+     * Liefert alle Highscores sortiert absteigend zurück.
+     */
+    public List<Player> getHighscores() {
+        return playerRepo.getAll().stream()
+                .sorted(Comparator.comparingInt(Player::getHighScore).reversed())
+                .collect(Collectors.toList());
     }
 }
+
+
+
+
+
+
+
+
+
+
+
