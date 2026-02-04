@@ -21,7 +21,7 @@ public class ThemeView {
     private final JButton backButton;
 
     /** Toggle-Button für Hard Mode / Zeitlimit */
-    JToggleButton timeToggle = new JToggleButton("Hard Mode: ON");
+    JToggleButton timeToggle = new JToggleButton("Hard Mode: OFF");
 
     /**
      * Konstruktor für die ThemeView
@@ -143,6 +143,7 @@ public class ThemeView {
         return timeToggle.isSelected();
     }
 }
+
 
 
 

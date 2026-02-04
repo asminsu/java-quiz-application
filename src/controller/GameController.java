@@ -18,37 +18,37 @@ import java.util.function.IntConsumer;
  */
 public class GameController {
 
-    /** Liste der Fragen für das aktuelle Thema */
+    /** Liste der Fragen für das aktuelle Spiel */
     private final List<Question> questions;
 
-    /** Index der aktuellen Frage in der Liste */
+    /** Index der aktuellen Frage */
     private int index = 0;
 
-    /** Punkte des Spielers */
+    /** Aktueller Punktestand des Spielers */
     private int score = 0;
 
-    /** Ob der 50/50-Joker bereits genutzt wurde */
+    /** Flag, ob der 50/50-Joker bereits genutzt wurde */
     private boolean fiftyFiftyUsed = false;
 
-    /** Ob ein Zeitlimit aktiviert ist */
+    /** Flag, ob das Zeitlimit aktiviert ist */
     private final boolean timeLimitEnabled;
 
-    /** Timer für die aktuelle Frage */
+    /** Timer für das Zeitlimit der Frage */
     private Timer questionTimer;
 
     /** Verbleibende Sekunden für die aktuelle Frage */
     private int remainingSeconds;
 
-    /** Ansicht des Spiels */
+    /** View des Spiels */
     private final GameView view;
 
-    /** Repository für Spieler-Daten */
+    /** Repository für Spielerinformationen */
     private final PlayerRepository playerRepo = new PlayerRepository();
 
     /** Name des aktuellen Spielers */
     private final String playerName;
 
-    /** Callback, um die Punktzahl an das aufrufende Panel zurückzugeben */
+    /** Callback, um den Punktestand an den Aufrufer zurückzugeben */
     private final IntConsumer scoreCallback;
 
     /** Panel, in dem das Spiel angezeigt wird */
@@ -57,10 +57,10 @@ public class GameController {
     /**
      * Konstruktor. Initialisiert das Spiel, lädt Fragen und zeigt das erste Frage-Panel.
      *
-     * @param theme Thema der Fragen
+     * @param theme Das Thema für die Fragen
      * @param playerName Name des Spielers
      * @param rootPanel Panel, in dem das Spiel angezeigt wird
-     * @param scoreCallback Callback zum Übergeben der Punktzahl
+     * @param scoreCallback Callback, um die Punktzahl zu übergeben
      * @param timeLimitEnabled Ob ein Zeitlimit aktiviert werden soll
      */
     public GameController(String theme, String playerName, JPanel rootPanel, IntConsumer scoreCallback, boolean timeLimitEnabled) {
@@ -187,7 +187,7 @@ public class GameController {
     }
 
     /**
-     * Beendet das Spiel, aktualisiert Highscore und ruft das Hauptmenü auf.
+     * Beendet das Spiel, aktualisiert Highscore und ruft MainMenu wieder auf.
      */
     private void endGame() {
         playerRepo.updateHighScore(playerName, score);
@@ -199,7 +199,7 @@ public class GameController {
         );
 
         rootPanel.removeAll();
-        MainMenu.showMainMenu();
+        MainMenu.showMainMenu(playerName);
         rootPanel.revalidate();
         rootPanel.repaint();
     }
@@ -228,6 +228,8 @@ public class GameController {
         view.getFiftyFiftyButton().setEnabled(false);
     }
 }
+
+
 
 
 
