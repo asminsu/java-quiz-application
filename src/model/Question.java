@@ -6,6 +6,7 @@ package model;
  * das zugehörige Thema und die Schwierigkeit.
  */
 public class Question {
+
     /** Der Text der Frage */
     private String question;
 
@@ -43,54 +44,45 @@ public class Question {
     // ----------------------------
 
     /**
-     * Gibt die Frage zurück
+     * Gibt den Text der Frage zurück.
      *
      * @return Frage-Text
      */
-    public String getQuestion() {
-        return question;
-    }
+    public String getQuestion() { return question; }
+
 
     /**
-     * Gibt die Antwortmöglichkeiten zurück
+     * Gibt die möglichen Antworten der Frage zurück
      *
      * @return Array der Antworten
-     */
-    public String[] getAnswers() {
-        return answers;
-    }
+     * */
+    public String[] getAnswers() { return answers; }
 
     /**
-     * Gibt den Index der korrekten Antwort zurück
+     * Gibt den Index der richtigen Antwort zurück
      *
      * @return Index der richtigen Antwort
      */
-    public int getCorrectIndex() {
-        return correctIndex;
-    }
+    public int getCorrectIndex() { return correctIndex; }
 
     /**
-     * Gibt das Thema der Frage zurück
+     * Gibt das Thema der Frage zurück.
      *
      * @return Thema der Frage
      */
-    public String getTopic() {
-        return topic;
-    }
+    public String getTopic() { return topic; }
 
     /**
-     * Gibt die Schwierigkeit der Frage zurück
+     * Gibt die Schwierigkeit der Frage zurück.
      *
      * @return Schwierigkeit (EASY, MEDIUM, HARD)
      */
-    public Difficulty getDifficulty() {
-        return difficulty;
-    }
+    public Difficulty getDifficulty() { return difficulty; }
 
     /**
-     * Berechnet die Punktzahl für die Frage basierend auf der Schwierigkeit
+     * Berechnet die Punktzahl der Frage anhand der Schwierigkeit.
      *
-     * @return Punkte für die Frage
+     * @return Punkte für die Frage basierend auf der Schwierigkeit
      */
     public int getPoints() {
         return switch (difficulty) {
@@ -105,46 +97,46 @@ public class Question {
     // ----------------------------
 
     /**
-     * Setzt den Text der Frage
+     * Setzt einen neuen Fragetext.
      *
      * @param question Neuer Frage-Text
      */
-    public void setQuestion(String question) {
-        this.question = question;
-    }
+    public void setQuestion(String question) { this.question = question; }
 
     /**
-     * Setzt die Antwortmöglichkeiten
+     * Setzt neue Antwortmöglichkeiten
      *
      * @param answers Array der neuen Antworten
      */
-    public void setAnswers(String[] answers) {
-        this.answers = answers;
-    }
+    public void setAnswers(String[] answers) { this.answers = answers; }
 
     /**
-     * Setzt den Index der korrekten Antwort
+     * Setzt den Index der richtigen Antwort.
      *
      * @param correctIndex Neuer Index der richtigen Antwort
      */
-    public void setCorrectIndex(int correctIndex) {
-        this.correctIndex = correctIndex;
-    }
+    public void setCorrectIndex(int correctIndex) { this.correctIndex = correctIndex; }
 
     /**
-     * Setzt die Schwierigkeit der Frage
+     * Setzt die Schwierigkeit der Frage.
      *
      * @param difficulty Neue Schwierigkeit
      */
-    public void setDifficulty(Difficulty difficulty) {
-        this.difficulty = difficulty;
-    }
+    public void setDifficulty(Difficulty difficulty) { this.difficulty = difficulty; }
 
     /**
-     * Die Difficulty-Enumeration beschreibt die möglichen Schwierigkeitsgrade einer Frage
+     * Die Difficulty-Enumeration beschreibt die möglichen Schwierigkeitsgrade einer Frage.
      */
-    public enum Difficulty { EASY, MEDIUM, HARD }
+    public enum Difficulty {
+        /** Leicht */
+        EASY,
+        /** Mittel */
+        MEDIUM,
+        /** Schwer */
+        HARD
+    }
 }
+
 
 
 

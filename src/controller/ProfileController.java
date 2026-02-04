@@ -13,7 +13,10 @@ import javax.swing.*;
  */
 public class ProfileController {
 
+    /** View für die Profilverwaltung */
     private final ProfileView view;
+
+    /** Repository zum Laden und Speichern von Spielern */
     private final PlayerRepository repo;
 
     /**
@@ -116,6 +119,7 @@ public class ProfileController {
         loadPlayers();
     }
 }
+
 
 
 

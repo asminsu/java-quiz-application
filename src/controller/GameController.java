@@ -18,29 +18,49 @@ import java.util.function.IntConsumer;
  */
 public class GameController {
 
+    /** Liste der Fragen für das aktuelle Thema */
     private final List<Question> questions;
+
+    /** Index der aktuellen Frage in der Liste */
     private int index = 0;
+
+    /** Punkte des Spielers */
     private int score = 0;
 
+    /** Ob der 50/50-Joker bereits genutzt wurde */
     private boolean fiftyFiftyUsed = false;
+
+    /** Ob ein Zeitlimit aktiviert ist */
     private final boolean timeLimitEnabled;
+
+    /** Timer für die aktuelle Frage */
     private Timer questionTimer;
+
+    /** Verbleibende Sekunden für die aktuelle Frage */
     private int remainingSeconds;
 
+    /** Ansicht des Spiels */
     private final GameView view;
+
+    /** Repository für Spieler-Daten */
     private final PlayerRepository playerRepo = new PlayerRepository();
 
+    /** Name des aktuellen Spielers */
     private final String playerName;
+
+    /** Callback, um die Punktzahl an das aufrufende Panel zurückzugeben */
     private final IntConsumer scoreCallback;
+
+    /** Panel, in dem das Spiel angezeigt wird */
     private final JPanel rootPanel;
 
     /**
      * Konstruktor. Initialisiert das Spiel, lädt Fragen und zeigt das erste Frage-Panel.
      *
-     * @param theme Das Thema für die Fragen
+     * @param theme Thema der Fragen
      * @param playerName Name des Spielers
      * @param rootPanel Panel, in dem das Spiel angezeigt wird
-     * @param scoreCallback Callback, um die Punktzahl zu übergeben
+     * @param scoreCallback Callback zum Übergeben der Punktzahl
      * @param timeLimitEnabled Ob ein Zeitlimit aktiviert werden soll
      */
     public GameController(String theme, String playerName, JPanel rootPanel, IntConsumer scoreCallback, boolean timeLimitEnabled) {
@@ -167,7 +187,7 @@ public class GameController {
     }
 
     /**
-     * Beendet das Spiel, aktualisiert Highscore und ruft MainMenu wieder auf.
+     * Beendet das Spiel, aktualisiert Highscore und ruft das Hauptmenü auf.
      */
     private void endGame() {
         playerRepo.updateHighScore(playerName, score);
@@ -208,6 +228,7 @@ public class GameController {
         view.getFiftyFiftyButton().setEnabled(false);
     }
 }
+
 
 
 

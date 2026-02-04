@@ -6,11 +6,13 @@ import java.awt.*;
 /**
  * GUI-Komponente für die Verwaltung von Fragen im Admin-Bereich.
  * <p>
- * Bietet:
- * - Dropdown für Themenauswahl
- * - Liste der Fragen
- * - Buttons zum Hinzufügen, Bearbeiten und Löschen von Fragen
- * - Zurück-Button
+ * Bietet folgende Elemente:
+ * <ul>
+ *     <li>Dropdown für Themenauswahl</li>
+ *     <li>Liste der Fragen</li>
+ *     <li>Buttons zum Hinzufügen, Bearbeiten und Löschen von Fragen</li>
+ *     <li>Zurück-Button</li>
+ * </ul>
  */
 public class AdminView extends JPanel {
 
@@ -39,7 +41,7 @@ public class AdminView extends JPanel {
     private JFrame frame;
 
     /**
-     * Konstruktor
+     * Konstruktor.
      * Initialisiert alle GUI-Komponenten, Layout und Farben.
      */
     public AdminView() {
@@ -99,33 +101,63 @@ public class AdminView extends JPanel {
 
     // --- Getter für Controller ---
 
-    /** Gibt den Zurück-Button zurück */
+    /**
+     * Gibt den Zurück-Button zurück.
+     *
+     * @return JButton zum Zurückgehen ins vorherige Menü
+     */
     public JButton getBackButton() { return backButton; }
 
-    /** Gibt den Hinzufügen-Button zurück */
+    /**
+     * Gibt den Hinzufügen-Button zurück.
+     *
+     * @return JButton zum Hinzufügen einer neuen Frage
+     */
     public JButton getAddButton() { return addButton; }
 
-    /** Gibt den Bearbeiten-Button zurück */
+    /**
+     * Gibt den Bearbeiten-Button zurück.
+     *
+     * @return JButton zum Bearbeiten einer ausgewählten Frage
+     */
     public JButton getEditButton() { return editButton; }
 
-    /** Gibt den Löschen-Button zurück */
+    /**
+     * Gibt den Löschen-Button zurück.
+     *
+     * @return JButton zum Löschen einer ausgewählten Frage
+     */
     public JButton getDeleteButton() { return deleteButton; }
 
-    /** Gibt das Themen-Dropdown zurück */
+    /**
+     * Gibt das Themen-Dropdown zurück.
+     *
+     * @return JComboBox mit den verfügbaren Themen
+     */
     public JComboBox<String> getThemaDropdown() { return themaDropdown; }
 
-    /** Gibt die Fragenliste zurück */
+    /**
+     * Gibt die Fragenliste zurück.
+     *
+     * @return JList der Fragen des ausgewählten Themas
+     */
     public JList<String> getQuestionList() { return questionList; }
 
-    /** Gibt das Modell der Fragenliste zurück */
+    /**
+     * Gibt das Modell der Fragenliste zurück.
+     *
+     * @return DefaultListModel der Fragen
+     */
     public DefaultListModel<String> getListModel() { return listModel; }
 
-    /** Gibt den optionalen JFrame zurück */
-    public JFrame getFrame() {
-        return frame;
-    }
-
+    /**
+     * Gibt den optionalen JFrame zurück.
+     *
+     * @return JFrame oder null, falls nicht gesetzt
+     */
+    public JFrame getFrame() { return frame; }
 }
+
 
 
 

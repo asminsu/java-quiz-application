@@ -12,16 +12,16 @@ import model.Player;
  */
 public class ProfileView extends JPanel {
 
-    /** Button zum Zurückgehen */
+    /** Button zum Zurückgehen ins vorherige Menü */
     protected JButton backButton;
 
     /** Button zum Hinzufügen eines neuen Spielers */
     protected JButton addButton;
 
-    /** Button zum Löschen eines Spielers */
+    /** Button zum Löschen eines ausgewählten Spielers */
     protected JButton deleteButton;
 
-    /** Button zum Bearbeiten eines Spielers */
+    /** Button zum Bearbeiten eines ausgewählten Spielers */
     protected JButton editButton;
 
     /** Liste der Spieler */
@@ -83,47 +83,60 @@ public class ProfileView extends JPanel {
     // ---------------- Getter für Controller ----------------
 
     /**
-     * @return Zurück-Button
+     * Gibt den Zurück-Button zurück.
+     *
+     * @return JButton zum Zurückgehen ins vorherige Menü
      */
     public JButton getBackButton() {
         return backButton;
     }
 
     /**
-     * @return Button zum Hinzufügen eines Spielers
+     * Gibt den Hinzufügen-Button zurück.
+     *
+     * @return JButton zum Hinzufügen eines neuen Spielers
      */
     public JButton getAddButton() {
         return addButton;
     }
 
     /**
-     * @return Button zum Löschen eines Spielers
+     * Gibt den Löschen-Button zurück.
+     *
+     * @return JButton zum Löschen eines ausgewählten Spielers
      */
     public JButton getDeleteButton() {
         return deleteButton;
     }
 
     /**
-     * @return Button zum Bearbeiten eines Spielers
+     * Gibt den Bearbeiten-Button zurück.
+     *
+     * @return JButton zum Bearbeiten eines ausgewählten Spielers
      */
     public JButton getEditButton() {
         return editButton;
     }
 
     /**
-     * @return Liste aller Spieler
+     * Gibt die Liste aller Spieler zurück.
+     *
+     * @return JList mit allen Spielern
      */
     public JList<Player> getPlayerList() {
         return playerList;
     }
 
     /**
-     * @return Modell der Spieler-Liste
+     * Gibt das Modell der Spieler-Liste zurück.
+     *
+     * @return DefaultListModel der Spieler
      */
     public DefaultListModel<Player> getListModel() {
         return listModel;
     }
 }
+
 
 
 

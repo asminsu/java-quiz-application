@@ -21,7 +21,7 @@ public class AdminDashboardView extends JPanel {
     private final JButton questionsButton;
 
     /**
-     * Konstruktor
+     * Konstruktor.
      * Initialisiert die GUI-Komponenten, Layout und Farben.
      */
     public AdminDashboardView() {
@@ -67,13 +67,13 @@ public class AdminDashboardView extends JPanel {
     /**
      * Hilfsmethode zum Erstellen von Buttons mit einheitlicher Formatierung.
      *
-     * @param text Button-Text
-     * @param colora Hintergrundfarbe
-     * @return JButton
+     * @param text   Button-Text
+     * @param color  Hintergrundfarbe
+     * @return JButton mit einheitlicher Formatierung
      */
-    private JButton createButton(String text, Color colora) {
+    private JButton createButton(String text, Color color) {
         JButton b = new JButton(text);
-        b.setBackground(colora);
+        b.setBackground(color);
         b.setForeground(Color.black);
         b.setFont(new Font("SansSerif", Font.BOLD, 20));
         b.setFocusPainted(false);
@@ -86,15 +86,28 @@ public class AdminDashboardView extends JPanel {
         return b;
     }
 
-    /** Gibt den Zurück-Button zurück */
+    /**
+     * Gibt den Zurück-Button zurück.
+     *
+     * @return JButton zum Zurückgehen ins Hauptmenü
+     */
     public JButton getBackButton() { return backButton; }
 
-    /** Gibt den Profil-Button zurück */
+    /**
+     * Gibt den Profil-Button zurück.
+     *
+     * @return JButton zum Verwalten von Profilen
+     */
     public JButton getProfileButton() { return profileButton; }
 
-    /** Gibt den Fragen-Button zurück */
+    /**
+     * Gibt den Fragen-Button zurück.
+     *
+     * @return JButton zum Verwalten von Fragen
+     */
     public JButton getQuestionsButton() { return questionsButton; }
 }
+
 
 
 

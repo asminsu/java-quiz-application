@@ -7,7 +7,6 @@ import view.ProfileView;
 import view.AdminView;
 
 import javax.swing.*;
-import javax.swing.JFrame;
 
 /**
  * Controller für das Admin-Dashboard.
@@ -40,9 +39,11 @@ public class AdminDashboardController {
 
     /**
      * Initialisiert die ActionListener für Buttons:
-     * - Zurück zum Hauptmenü
-     * - Profile verwalten
-     * - Fragen verwalten
+     * <ul>
+     *     <li>Zurück zum Hauptmenü</li>
+     *     <li>Profile verwalten</li>
+     *     <li>Fragen verwalten</li>
+     * </ul>
      */
     private void init() {
         // 🔹 Zurück zum Hauptmenü
