@@ -4,11 +4,9 @@ import controller.*;
 import model.Player;
 import repository.HighscoreRepository;
 import repository.PlayerRepository;
-import view.CreditsView;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
 
 /**
  * Hauptmenü der Quiz-App.
@@ -28,9 +26,6 @@ public class MainMenu {
 
     /** Standard-Hintergrundfarbe der Anwendung */
     private static final Color BACKGROUND_BLUE = new Color(70, 120, 200);
-
-    /** Standard-Textfarbe für Buttons */
-    private static final Color TEXT_WHITE = Color.WHITE;
 
     /** Name des aktuell angemeldeten Spielers */
     private static String currentPlayerName;
@@ -157,7 +152,7 @@ public class MainMenu {
                 }
 
                 nameFrame.dispose();
-                showMainMenu(name);
+                showMainMenu();
             }
         });
 
@@ -167,9 +162,8 @@ public class MainMenu {
     /**
      * Zeigt das Hauptmenü der Anwendung an.
      *
-     * @param name Name des aktuell angemeldeten Spielers
      */
-    public static void showMainMenu(String name) {
+    public static void showMainMenu() {
         JFrame frame = new JFrame("Quiz-App");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 600);
@@ -283,6 +277,7 @@ public class MainMenu {
     public static void setCurrentPlayerName(String name) {
         currentPlayerName = name;
     }
+
 }
 
 

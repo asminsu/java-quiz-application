@@ -37,7 +37,7 @@ public class ThemeController {
         // Zurück-Button Aktion
         view.getBackButton().addActionListener(_ -> {
             rootPanel.removeAll();
-            MainMenu.showMainMenu(playerName);
+            MainMenu.showMainMenu();
             MainMenu.showAdminButton();
             rootPanel.revalidate();
             rootPanel.repaint();

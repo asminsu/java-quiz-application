@@ -7,7 +7,7 @@ import java.util.function.IntConsumer;
 
 /**
  * GUI-Komponente für das Spiel-Interface.
- *
+ * <p>
  * Stellt die aktuelle Frage, Antwortbuttons, Timer und 50:50-Joker bereit.
  */
 public class GameView {

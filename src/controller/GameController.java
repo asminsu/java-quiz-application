@@ -199,7 +199,7 @@ public class GameController {
         );
 
         rootPanel.removeAll();
-        MainMenu.showMainMenu(playerName);
+        MainMenu.showMainMenu();
         rootPanel.revalidate();
         rootPanel.repaint();
     }

@@ -5,7 +5,7 @@ import java.awt.*;
 
 /**
  * GUI-Komponente für den "Credits"-Button.
- *
+ * <p>
  * Stellt einen Button bereit, der im Hauptmenü oder Admin-Bereich
  * verwendet werden kann, um die Credits anzuzeigen.
  */

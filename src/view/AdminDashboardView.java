@@ -5,7 +5,7 @@ import java.awt.*;
 
 /**
  * GUI-Komponente für das Admin-Dashboard.
- *
+ * <p>
  * Zeigt Buttons zum Verwalten von Profilen und Fragen sowie einen Zurück-Button.
  * Die Buttons sind vertikal angeordnet und farblich an das Design angepasst.
  */
