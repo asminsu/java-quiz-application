@@ -100,11 +100,6 @@ import java.util.List;
         }
     }
 
-    public void addHighscore(Highscore h) {
-        highscores.add(h);
-        saveToCSV();
-    }
-
     /**
      * Gibt alle Highscores sortiert nach Punktzahl (absteigend) zurück.
      */
