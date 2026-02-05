@@ -1,7 +1,8 @@
-package repository;
+package Test.repository;
 
 import model.Question;
 import org.junit.jupiter.api.*;
+import repository.QuestionRepository;
 
 import java.io.*;
 import java.nio.file.*;
@@ -233,4 +234,3 @@ class QuestionRepositoryWhiteboxTest {
                 "Bei CSV mit nur Header soll die Liste leer sein (line == null, Z.42)");
     }
 }
-
