@@ -1,4 +1,4 @@
-package Test.repository;
+package Test;
 
 import model.Question;
 import org.junit.jupiter.api.*;
