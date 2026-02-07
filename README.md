@@ -46,8 +46,8 @@ Die Anwendung wird über die Main‑Klasse gestartet:
 
 ## Tests
 
-* Unit‑Tests mit JUnit (falls vorhanden)
-* Tests befinden sich im Verzeichnis `src/test`
+* Unit‑Tests mit JUnit
+* Tests befinden sich im Verzeichnis `src/Test`
 
 ## Releases & Versionierung
 
