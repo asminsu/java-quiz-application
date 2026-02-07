@@ -11,7 +11,7 @@ Die QuizApp ist eine Java‑basierte Desktop‑Anwendung (Swing). Sie besteht au
 * Multiple‑Choice‑Fragen
 * Schwierigkeitsgrade (Easy, Medium, Hard) mit unterschiedlicher Punktevergabe
 * Admin‑Bereich zum Hinzufügen und Bearbeiten von Fragen
-* Highscore‑Verwaltung über einfache Dateispeicherung (z. B. CSV)
+* Highscore‑Verwaltung über einfache Dateispeicherung (CSV)
 * Grafische Oberfläche mit Java Swing
 
 ## Technologien
@@ -35,7 +35,6 @@ Die QuizApp ist eine Java‑basierte Desktop‑Anwendung (Swing). Sie besteht au
 Die Anwendung wird über die Main‑Klasse gestartet:
 
 * In der IDE: Rechtsklick auf die Main‑Klasse → Run
-* Alternativ über die Kommandozeile (falls konfiguriert)
 
 ## Projektstruktur (Kurzüberblick)
 
@@ -55,14 +54,11 @@ Die Versionierung folgt Semantic Versioning:
 
 * `MAJOR.MINOR.PATCH` (z. B. 1.0.0)
 
-Beispiel:
-
-* **v1.0.0**: Erste lauffähige Version mit Quiz‑ und Admin‑Bereich
 
 ## Roadmap
 
 * Verbesserung der GUI
-* Persistenz mit JSON statt CSV
+* Persistenz mit CSV statt JSON
 * Mehr Fragetypen
 
 ## Mitwirken
